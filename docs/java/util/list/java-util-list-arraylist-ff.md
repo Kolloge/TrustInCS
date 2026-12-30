@@ -1,5 +1,25 @@
 # ArrayList 快速失败机制分析及经典问题回顾
 
+## 把游标与 size 写在同一条时间线上
+
+OpenJDK 21 的 Itr.next 先检查 expectedModCount，成功后前进游标。hasNext 比较的是 cursor 与 size。运行 Retention 的第二段，记录以下状态。
+
+| 动作 | cursor | size | 下一步 |
+| --- | --- | --- | --- |
+| 新建迭代器 | 0 | 2 | 能读取 A |
+| next 取出 A | 1 | 2 | 准备处理 |
+| 列表直接删除 A | 1 | 1 | hasNext 返回 false |
+
+修改实验只增加第三个元素 C。删除 A 后 size 为 2，游标仍为 1，下一次 next 才检查结构修改并抛 ConcurrentModificationException。把删除动作改为迭代器自身的 remove，再检查 cursor 和 expectedModCount 如何同时修正。该测试记录特定实现的反例，不应依赖这种行为编写过滤逻辑。
+
+在仓库根目录运行 [实验源码](../../../../labs/Retention.java)。环境依赖见 [实验指南](../../../../labs/README.md)。
+
+```sh
+java labs/Retention.java
+```
+
+继续阅读 [CopyOnWriteArrayList 的快照边界](java-util-list-copyonwritearraylist-code.md)。
+
 ## 一个容易漏掉的反例
 
 对 [A, B] 使用增强 for，处理 A 时直接从列表删除 A。此时游标为 1，size 也为 1，常见 OpenJDK 实现的 hasNext 会结束遍历，B 被跳过。把列表换成三个元素，下一次 next 才有机会检查 modCount。应断言结果集合和处理次数，使用迭代器自身的 remove 或 removeIf。

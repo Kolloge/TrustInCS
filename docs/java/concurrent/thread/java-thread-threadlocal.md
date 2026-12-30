@@ -1,5 +1,23 @@
 # ThreadLocal 原理分析
 
+## 跟踪一次线程复用造成的上下文泄漏
+
+![跟踪一次线程复用造成的上下文泄漏](../../../figures/thread-local.svg)
+
+运行 Retention 后，第一次读到 A，清理后的下一次读到 null。两个任务之间使用 Future.get 确认前一个任务已经结束，单线程执行器让工作线程可以复用。换成每任务新建虚拟线程，第一条断言很可能不再成立，原因是绑定归属变了。
+
+在 [ThreadLocal.java](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/java/lang/ThreadLocal.java) 中沿 get、getEntryAfterMiss、expungeStaleEntry 查看探测与清理路径。Entry 继承弱引用，但 value 是普通字段。实验里的键由 static final 强持有，根本不会成为失效键。即便弱键清理实现完全正确，也无法替你清理一次业务请求。
+
+若存在嵌套调用，内层退出时无条件 remove 会把外层上下文也删掉。通过作用域对象保存旧值并在 finally 恢复，明确区分无绑定与绑定 null 的约定。
+
+在仓库根目录运行 [实验源码](../../../../labs/Retention.java)。环境依赖见 [实验指南](../../../../labs/README.md)。
+
+```sh
+java labs/Retention.java
+```
+
+继续阅读 [一次方法调用里的栈、堆与方法区](../../jvm/java-jvm-runtime-area.md)。
+
 ## 线程池复用实验
 
 向同一个单线程执行器提交两个任务。第一个设置订单号 42，第二个只调用 get。若第一项任务没有清理，第二项可能读到 42。在第一项任务的 finally 中调用 remove，再验证第二项得到初始值。嵌套调用要恢复上层绑定。

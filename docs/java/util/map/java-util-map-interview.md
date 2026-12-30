@@ -1,5 +1,22 @@
 # Map 问答 · 键、空值与并发初始化
 
+## 键发生变化后，为什么同一个引用也找不到？
+
+HashMap 节点缓存插入时的散列值。查找时先根据当前键重新计算散列，再在目标桶中比较节点的散列与键。即使对象标识相同，也可能走错桶。
+
+```java
+var key = new ArrayList<>(List.of(1));
+var map = new HashMap<List<Integer>, String>();
+map.put(key, "order");
+key.set(0, 2);
+System.out.println(map.size()); // 1
+System.out.println(map.get(key)); // 常见 OpenJDK 实现返回 null
+```
+
+这里违反了键在映射期间保持相等性稳定的约定，结果不能视作可移植契约。将 put 参数改为 List.copyOf(key)，再用 List.of(1) 查询，原始业务标识可以被重新定位。若列表元素也是可变对象，仍需把参与相等判断的字段转成不可变值。
+
+继续阅读 [HashMap源码解析](java-util-map-hashmap-code.md)。
+
 ## 键还在遍历结果中，为什么 get 找不到？
 
 若键参与 hashCode 的字段在插入后改变，查找可能走到另一个桶。用不可变字段构造键。如果 record 包含可变列表，也要防止列表内容改变。

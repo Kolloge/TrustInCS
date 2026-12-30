@@ -1,5 +1,29 @@
 # Spring 基础知识点
 
+## 从 getBean 追到一个可用的结算对象
+
+![从 getBean 追到一个可用的结算对象](../../../figures/spring-bean.svg)
+
+假设 Checkout 是单例，Ticket 是每次查找都新建的 prototype。为什么连续两次调用 checkout.fixed 会拿到同一张票？先在 [Lifecycle.java](../../../../labs/framework/Lifecycle.java) 的构造器和 ready 方法各打一个断点。
+
+### 读 Spring Framework 6.2.6 的三处源码
+
+1. [AbstractBeanFactory.doGetBean](https://github.com/spring-projects/spring-framework/blob/v6.2.6/spring-beans/src/main/java/org/springframework/beans/factory/support/AbstractBeanFactory.java) 将名字转换为规范名称，检查共享实例。例子中普通非懒加载单例在 refresh 期间就会被创建，用户第一次调用 getBean 可能只看到缓存命中。
+2. [AbstractAutowireCapableBeanFactory.doCreateBean](https://github.com/spring-projects/spring-framework/blob/v6.2.6/spring-beans/src/main/java/org/springframework/beans/factory/support/AbstractAutowireCapableBeanFactory.java) 中，实例化、属性填充和初始化是不同阶段。构造器返回时字段尚未注入，populateBean 通过后处理器处理字段。构造器注入则在调用构造器前解析参数。
+3. initializeBean 可以返回另一个对象。记录初始化方法中的 this 与容器最终返回对象的类型，判断代理在哪一步出现。该实验没有配置自动代理，所以对象标识保持不变。
+
+### 把作用域和持有时间分开验证
+
+两次取得的 Checkout 相同。fixed 在填充单例时只解析一次，保存的引用会和单例一起存活。fresh 字段持有 ObjectProvider，两次 getObject 分别向容器请求 Ticket，所以结果不同。去掉 Ticket 上的 Scope，最后一条不同实例的断言应失败。这个反例能区分提供器的延迟查找能力与目标的实际作用域。
+
+在仓库根目录运行 [实验源码](../../../../labs/framework/run.sh)。环境依赖见 [实验指南](../../../../labs/README.md)。
+
+```sh
+sh labs/framework/run.sh
+```
+
+继续阅读 [Spring 注解相关知识点-PostConstruct分析](spring-annotation-postconstruct.md)。
+
 ## 从依赖图验证作用域
 
 把 prototype Bean 直接注入 singleton 的构造器，连续调用两次业务方法，比较依赖的对象标识。构造注入只在创建这个 singleton 时解析一次。若每次调用都要新对象，注入 ObjectProvider 并在方法中调用 getObject。再核对对象的释放责任，特别是持有文件或连接的 prototype。
@@ -59,24 +83,25 @@
   - 不依赖于容器的API
   - 可读性较低
 
-#### 依赖查找的安全性
+#### 候选数量怎样决定查找结果？
 
-依赖查找是否安全主要指的是底层是否有容错机制，如没有对应的bean时是否抛出异常。
+假设按接口查找，多个实现之间没有 Primary、优先级或其他唯一选择依据。
 
-- 单一类型的查找
-  - BeanFactory#getBean 不安全
-  - ObjectFactory#getBean 不安全
-  - ObjectProvider#getIfAvailable 安全
-- 集合类型查找
-  - ListableBeanFactory#getBeansOfType 安全
-  - ObjectProvider#Stream 安全
+| API | 零个候选 | 一个候选 | 多个无法消歧的候选 |
+| --- | --- | --- | --- |
+| getBean(Class) / ObjectProvider.getObject | 缺失异常 | 返回实例 | 不唯一异常 |
+| ObjectProvider.getIfAvailable | null | 返回实例 | 不唯一异常 |
+| ObjectProvider.getIfUnique | null | 返回实例 | null |
+| getBeansOfType | 空 Map | 单元素 Map | 多元素 Map |
+
+getIfAvailable 只处理不存在的情况。若 Bean 构造过程抛异常，调用方仍会看到创建失败。把第二个 Ticket 实现加入实验时，先观察抛出的异常，再决定用限定名、Primary 还是集合注入。不要把配置错误变成静默回退。
 
 #### 依赖查找时经典的异常
 
 Spring中定义了一个经典的BeansException，其对应的子类型均为常见的Bean相关的错误异常。
 
 - NoSuchBeanDefinitionException
-  - 若是查找的Bean在IoC容器中不存在时会触发，如之前说明的BeanFactory#getBean，ObjectFactory#getBean
+  - 若是查找的Bean在IoC容器中不存在时会触发，如之前说明的BeanFactory#getBean，ObjectFactory#getObject
 - NoUniqueBeanDefinitionException
   - 按照类型进行查找时，IoC中存在多个实例，常见的就是多个实现都注册到了IoC
 - BeanInstantiationException

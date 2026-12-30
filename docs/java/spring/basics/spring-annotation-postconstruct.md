@@ -1,5 +1,27 @@
 # Spring 注解相关知识点-PostConstruct分析
 
+## 初始化回调在依赖注入前还是后？
+
+![初始化回调在依赖注入前还是后？](../../../figures/spring-init.svg)
+
+[Lifecycle.java](../../../../labs/framework/Lifecycle.java) 用构造器、注解回调、InitializingBean 和一个手动注册的后处理器记录顺序。运行后应得到 `[construct, injected, initialized, after]`。其中 injected 是 ready 入口观察到两个字段均已赋值的标记，不记录每个字段的具体写入顺序。
+
+### 回调如何被发现和执行
+
+Spring 6.2.6 中，CommonAnnotationBeanPostProcessor 识别 jakarta.annotation.PostConstruct。父类 [InitDestroyAnnotationBeanPostProcessor](https://github.com/spring-projects/spring-framework/blob/v6.2.6/spring-beans/src/main/java/org/springframework/beans/factory/annotation/InitDestroyAnnotationBeanPostProcessor.java) 查找并缓存生命周期元数据。在 postProcessBeforeInitialization 中调用初始化方法，随后容器才执行 afterPropertiesSet。类级缓存复用的是方法描述，每个新实例仍需执行自己的回调。
+
+### 故障注入
+
+把 ready 改为抛出 IllegalStateException，观察 refresh 失败的根因和 trace。此时 afterPropertiesSet 不应执行。如果回调执行了外部写入，启动失败并不会撤销它。把依赖网络的预热任务移出构造阶段时，还要明确预热失败是否允许接收流量。避免用同一个对象的内部调用来验证事务代理是否生效。
+
+在仓库根目录运行 [实验源码](../../../../labs/framework/run.sh)。环境依赖见 [实验指南](../../../../labs/README.md)。
+
+```sh
+sh labs/framework/run.sh
+```
+
+继续阅读 [SpringBoot 相关知识点](springboot-code-one.md)。
+
 ## 先确定规范边界
 
 [Jakarta PostConstruct](https://jakarta.ee/specifications/annotations/2.1/apidocs/jakarta.annotation/jakarta/annotation/postconstruct) 规定同一个类只能有一个这样的回调。Spring 6 项目使用 jakarta.annotation 包。把有先后依赖的步骤放到同一个回调里显式调用。下文保留旧实现的多方法实验，用于解释观察结果。反射方法数组没有声明顺序保证。

@@ -1,5 +1,15 @@
 # ArrayList源码解析
 
+## 扩容复制与中间插入分别移动多少元素？
+
+阅读 [OpenJDK 21 ArrayList](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/java/util/ArrayList.java) 中的 add(int,E) 和 grow。假设 size=4 且底层数组正好占满，在下标 1 插入元素，先为扩容复制旧数组，再将原下标 1 到 3 的元素向右移动一格。若容量原本为 8，只省去第一次复制。
+
+用 jshell 对比两种方式。先创建 `var xs = new ArrayList<Integer>(4);`，调用 `xs.addAll(List.of(1,2,3,4));`，再执行 `xs.add(1,9);`。最终应为 [1,9,2,3,4]。重新建表并把容量换成 8，结果相同。要证明复制次数不同，需在 grow 和 System.arraycopy 调用处断点观察，不能只比较打印结果。
+
+把顺序追加改成连续头插，即使预分配容量，总搬移次数仍会随元素数平方增长。先确认业务是否真需要按下标随机访问，再考虑双端队列。
+
+继续阅读 [ArrayList 快速失败机制分析及经典问题回顾](java-util-list-arraylist-ff.md)。
+
 JDK 8 源码阅读重点是 size 与容量的区别。默认构造器第一次 add 通常分配 10 个槽，显式传 0 第一次只需 1 个。两种情况下 add 后 size 都是 1，get(1) 都会越界。扩容倍率属于实现细节。已知批量规模时可用 ensureCapacity 减少复制。
 
 ## ArrayList源码解析

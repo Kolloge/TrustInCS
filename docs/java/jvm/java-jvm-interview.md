@@ -1,5 +1,21 @@
 # JVM 问答 · 如何排除错误假设
 
+## 从一个 OOM 报告还原证据链
+
+拿到“服务被重启”时，先保存退出原因、发生时间和最后一分钟的内存曲线。容器级终止可能发生在 JVM 写出堆转储之前。即使看到退出码 137，也要结合平台事件确认信号来源。
+
+### 三条证据如何分流
+
+| 观察 | 下一步 | 会推翻原假设的证据 |
+| --- | --- | --- |
+| Java heap space，回收低点上移 | 比较同负载快照的支配树 | 队列排空后存活量恢复 |
+| Metaspace 持续增长 | 按类加载器统计已加载类 | 加载器数稳定且类卸载正常 |
+| 堆平稳，RSS 增长 | 对照线程数、直接内存和 NMT 差值 | RSS 增长主要来自映射文件 |
+
+在测试环境以 `-XX:NativeMemoryTracking=summary` 启动后，先用 jcmd 的 VM.native_memory baseline 建立基线，复现后查看 VM.native_memory summary.diff。reserved 与 committed 分别描述保留和提交，不能把所有保留地址直接算作常驻物理内存。
+
+继续阅读 [堆占用上涨时如何证明对象被错误保留](../../operations/memory.md)。
+
 ## 堆只用了六成，容器为什么被杀？
 
 先查容器退出原因和内存上限。进程还使用线程栈、直接缓冲区、元空间和本地库。对比 RSS 与堆使用曲线。若启动时启用了 Native Memory Tracking，可用 `jcmd <pid> VM.native_memory summary` 查看分类，第三方本地分配可能不在统计内。

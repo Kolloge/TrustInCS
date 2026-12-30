@@ -1,5 +1,33 @@
 # SpringBoot 相关知识点
 
+## 自动配置没有生效，在哪个阶段找证据？
+
+![自动配置没有生效，在哪个阶段找证据？](../../../figures/boot.svg)
+
+以 Spring Boot 3.3 的非懒加载应用为例。[SpringApplication.run](https://github.com/spring-projects/spring-boot/blob/v3.3.0/spring-boot-project/spring-boot/src/main/java/org/springframework/boot/SpringApplication.java) 先准备环境，再创建和刷新上下文，最后运行启动任务。启动日志中的时间点不能互换。Runner 失败时，容器中可能已有可调用的 Bean，应用仍然没有完成就绪流程。
+
+### 用三个断点排除不同原因
+
+| 位置 | 记录什么 | 能排除什么 |
+| --- | --- | --- |
+| prepareEnvironment 之后 | 生效 profile 和目标属性来源 | 修改了未激活的配置文件 |
+| AutoConfigurationImportSelector.getAutoConfigurationEntry | 候选列表、排除列表 | 依赖缺失或显式排除 |
+| finishBeanFactoryInitialization | 目标定义名和实际类型 | 定义存在但初始化失败 |
+
+### 同一个配置做两次启动
+
+选一个依赖 ConditionalOnMissingBean 的自动配置，保持类路径不变，先不定义自有 Bean，再加入同类型 Bean。用 --debug 比较条件评估报告中匹配与未匹配原因，并记录最终 Bean 的来源。若第二次发生重名异常，检查是名称冲突还是类型条件没有匹配。不要通过打开覆盖开关掩盖注册顺序问题。
+
+下面的独立实验只覆盖 Spring 上下文 refresh 及单例创建，可以作为排除 Boot 外层启动因素的对照组。
+
+在仓库根目录运行 [实验源码](../../../../labs/framework/run.sh)。环境依赖见 [实验指南](../../../../labs/README.md)。
+
+```sh
+sh labs/framework/run.sh
+```
+
+继续阅读 [Spring 基础知识点](spring-base-one.md)。
+
 ## 跟踪自动配置的三个断点
 
 以 Boot 3 为例，在 SpringApplication.run、上下文 refresh 和业务 Bean 构造器处记录顺序。打开 `--debug` 检查条件报告，分别测试缺少依赖、用户已定义同类型 Bean 和属性关闭三种情况。定位自动配置候选时查找 `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`。下方旧版源码中的 spring.factories 加载路径需按版本核对。

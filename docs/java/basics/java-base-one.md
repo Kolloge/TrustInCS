@@ -1,5 +1,28 @@
 # Java 基础知识点
 
+## 从 javap 观察重载选择和运行时分派
+
+在临时目录保存下面的 Demo.java。先预测输出，再执行 javac Demo.java、java Demo 和 javap -c Demo。
+
+```java
+class Demo {
+    String pick(Object x) { return "base"; }
+    static class Child extends Demo {
+        String pick(Object x) { return "override"; }
+        String pick(String x) { return "overload"; }
+    }
+    public static void main(String[] args) {
+        Demo a = new Child();
+        System.out.println(a.pick("x"));
+        System.out.println(((Child)a).pick("x"));
+    }
+}
+```
+
+第一处根据变量的静态类型选择 Object 描述符，运行时分派到 Child 的覆盖实现，输出 override。第二处改变接收者的静态类型后，编译器可看到 String 重载，输出 overload。两次接收者仍是同一个实例。比较两条 invokevirtual 后的描述符，区分编译期选择和运行时查找。
+
+继续阅读 [一次方法调用里的栈、堆与方法区](../jvm/java-jvm-runtime-area.md)。
+
 观察一次自动拆箱，先编译含有 `Integer x = null; int y = x;` 的方法，再用 `javap -c` 查看调用。异常出现在对空引用调用 intValue 的位置。用 0 代替 null 前，先确认业务是否区分未知值和零。
 
 ### 基础概念

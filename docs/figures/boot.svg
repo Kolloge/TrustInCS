@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" role="img">
+<title>Boot 3  ·  从入口到就绪</title><defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#506887"/></marker></defs>
+<rect width="720" height="396" rx="18" fill="#f8faff"/>
+<g text-anchor="middle" font-family="system-ui, sans-serif">
+<text x="360" y="38" font-size="21" fill="#152b4f" font-weight="650">Boot 3  ·  从入口到就绪</text>
+<rect x="24.0" y="74.0" width="202" height="68" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="125" y="103" font-size="18" fill="#2556cf" font-weight="650">run</text>
+<text x="125" y="127" font-size="15" fill="#294260" font-weight="500">启动应用</text>
+<rect x="259.0" y="74.0" width="202" height="68" rx="10" fill="#f1edff" stroke="#6443bb" stroke-opacity=".36"/>
+<text x="360" y="103" font-size="18" fill="#6443bb" font-weight="650">准备环境</text>
+<text x="360" y="127" font-size="15" fill="#294260" font-weight="500">配置源与激活环境</text>
+<rect x="494.0" y="74.0" width="202" height="68" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="595" y="103" font-size="18" fill="#08796f" font-weight="650">创建上下文</text>
+<text x="595" y="127" font-size="15" fill="#294260" font-weight="500">加载初始定义</text>
+<rect x="494.0" y="260.0" width="202" height="68" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="595" y="289" font-size="18" fill="#2556cf" font-weight="650">refresh</text>
+<text x="595" y="313" font-size="15" fill="#294260" font-weight="500">处理配置与创建单例</text>
+<rect x="259.0" y="260.0" width="202" height="68" rx="10" fill="#f1edff" stroke="#6443bb" stroke-opacity=".36"/>
+<text x="360" y="289" font-size="18" fill="#6443bb" font-weight="650">执行 Runner</text>
+<text x="360" y="313" font-size="15" fill="#294260" font-weight="500">启动任务</text>
+<rect x="24.0" y="260.0" width="202" height="68" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="125" y="289" font-size="18" fill="#08796f" font-weight="650">发布就绪事件</text>
+<text x="125" y="313" font-size="15" fill="#294260" font-weight="500">ApplicationReadyEvent</text>
+<polyline points="226,108 259,108" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<polyline points="461,108 494,108" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<polyline points="595,142 595,260" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<polyline points="494,294 461,294" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<polyline points="259,294 226,294" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="310" y="209" font-size="16" fill="#294260" font-weight="500">沿箭头追踪，每一步核对输入与结果</text>
+</g></svg>
