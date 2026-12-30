@@ -1,5 +1,7 @@
 # 实验环境与运行边界
 
+[HotSpot 21 实验指南](jvm/README.md) · 类加载、分配、编译与收集器对照
+
 所有命令从仓库根目录执行。Java 使用 JDK 21，Python 使用 3.12。示例使用测试数据，数据库实验只连接本机临时实例。没有本地服务时，可查看 [Actions 的 integrations 日志](https://github.com/Kolloge/TrustInCS/actions) 和 [服务配置](../.github/workflows/pages.yml)。
 
 ## Spring 源码分析
