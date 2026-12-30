@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#47779a"/></marker></defs>
+<rect width="840" height="440" fill="#f4f8fc"/><g font-family="system-ui,sans-serif" text-anchor="middle">
+<text x="420" y="36" fill="#356688" font-size="18" font-weight="600">MySQL  8.4     /     04     ·     架构图     /     TREE</text>
+<rect x="24" y="117" width="238" height="66" rx="13" fill="#154978"/>
+<text x="143" y="157" fill="white" font-size="20" font-weight="600">根页分隔键</text>
+<path d="M262 150 L299 150" stroke-width="3" stroke="#47779a" marker-end="url(#end)"/>
+<rect x="301" y="117" width="238" height="66" rx="13" fill="#154978"/>
+<text x="420" y="157" fill="white" font-size="20" font-weight="600">非叶子节点</text>
+<path d="M539 150 L576 150" stroke-width="3" stroke="#47779a" marker-end="url(#end)"/>
+<rect x="578" y="117" width="238" height="66" rx="13" fill="#154978"/>
+<text x="697" y="157" fill="white" font-size="20" font-weight="600">叶页记录</text>
+<rect x="24" y="304" width="238" height="66" rx="13" fill="#08736a"/>
+<text x="143" y="344" fill="white" font-size="20" font-weight="600">二级键定位</text>
+<path d="M262 337 L299 337" stroke-width="3" stroke="#47779a" marker-end="url(#end)"/>
+<rect x="301" y="304" width="238" height="66" rx="13" fill="#08736a"/>
+<text x="420" y="344" fill="white" font-size="20" font-weight="600">提取主键</text>
+<path d="M539 337 L576 337" stroke-width="3" stroke="#47779a" marker-end="url(#end)"/>
+<rect x="578" y="304" width="238" height="66" rx="13" fill="#08736a"/>
+<text x="697" y="344" fill="white" font-size="20" font-weight="600">聚簇索引取行</text>
+<text x="420" y="90" fill="#173352" font-size="21" font-weight="600">树内导航</text>
+<text x="420" y="277" fill="#173352" font-size="21" font-weight="600">非覆盖时再次定位</text></g></svg>

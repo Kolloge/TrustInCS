@@ -6,6 +6,7 @@
 
 | 问题 | 阅读路线 |
 | --- | --- |
+| 刚扣完库存，为什么还能读到旧值？ | [MySQL 源码](docs/database/MySQL/source/map.md) → [读视图](docs/database/MySQL/source/view.md) → [副本追平](docs/database/MySQL/source/gtid.md) |
 | 分配量相同，暂停为何变长？ | [HotSpot 源码](docs/java/jvm/source/map.md) → [G1 疏散](docs/java/jvm/source/g1.md) → [JFR 复盘](docs/java/jvm/source/tuning.md) |
 | Bean 为什么出现循环依赖？ | [Spring 源码专题](docs/java/spring/source/map.md) → [三级缓存](docs/java/spring/source/cycle.md) → [提前代理](docs/java/spring/source/early.md) |
 | 为什么 catch 之后仍然回滚？ | [传播实验](docs/java/spring/source/propagation.md) → [回滚规则](docs/java/spring/source/rollback.md) → [下单实战](docs/java/spring/source/order-flow.md) |
@@ -35,6 +36,31 @@
 ## 专题目录
 
 早期笔记保留原有版本背景。Netflix 组件与部分旧版终端输出供历史项目参考。新增 JVM 实验以 HotSpot 21 为基准。
+
+### MySQL 与 InnoDB 源码
+
+- [MySQL 源码路线：库存从 2 变成 1，谁能看见](docs/database/MySQL/source/map.md)
+- [InnoDB 写路径：条件扣减如何防止超卖](docs/database/MySQL/source/engine.md)
+- [Buffer Pool：命中内存后为什么仍会等待](docs/database/MySQL/source/buffer.md)
+- [B+ 树查找：从根页到二级索引回表](docs/database/MySQL/source/tree.md)
+- [页分裂与主键设计：随机写的成本落在哪](docs/database/MySQL/source/split.md)
+- [MVCC 与 ReadView：逐个判断事务版本可见性](docs/database/MySQL/source/view.md)
+- [四种隔离级别：快照读、当前读与幻读](docs/database/MySQL/source/isolation.md)
+- [Undo log：从回滚指针重建历史版本](docs/database/MySQL/source/undo.md)
+- [Purge 与长事务：提交后历史为何仍增长](docs/database/MySQL/source/purge.md)
+- [记录锁、间隙锁与 Next-Key：空结果为何挡住插入](docs/database/MySQL/source/locks.md)
+- [死锁检测：从等待图到完整事务重试](docs/database/MySQL/source/deadlock.md)
+- [Redo log 与 WAL：提交时究竟等什么](docs/database/MySQL/source/redo.md)
+- [检查点与崩溃恢复：已提交的 1 和未提交的 99](docs/database/MySQL/source/recovery.md)
+- [Binlog 事件：一条 UPDATE 在日志里长什么样](docs/database/MySQL/source/binlog.md)
+- [两阶段提交与组提交：怎样协调 redo 和 binlog](docs/database/MySQL/source/commit.md)
+- [主从复制：从 binlog 到 relay log 与并行应用](docs/database/MySQL/source/replication.md)
+- [GTID 等待：如何实现写后读一致性](docs/database/MySQL/source/gtid.md)
+- [联合索引与范围优化：等值、区间和有序输出](docs/database/MySQL/source/optimizer.md)
+- [EXPLAIN ANALYZE 实战：读取 1000 行还是 20 行](docs/database/MySQL/source/plan.md)
+- [深分页：复合游标如何避免重复与漏单](docs/database/MySQL/source/pagination.md)
+- [MySQL 基础](docs/database/MySQL/MySQL-base-one.md)
+- [InnoDB redo log 与 binlog](docs/database/MySQL/MySQL-log-one.md)
 
 ### JVM 与 HotSpot 源码
 
@@ -145,11 +171,6 @@
 - [ConcurrentHashMap 的单键原子性](docs/java/util/map/java-util-map-concurrenthashmap-code.md)
 - [HashMap源码解析](docs/java/util/map/java-util-map-hashmap-code.md)
 - [Map 问答 · 键、空值与并发初始化](docs/java/util/map/java-util-map-interview.md)
-
-### 数据库
-
-- [MySQL 基础](docs/database/MySQL/MySQL-base-one.md)
-- [InnoDB redo log 与 binlog](docs/database/MySQL/MySQL-log-one.md)
 
 ### 中间件
 

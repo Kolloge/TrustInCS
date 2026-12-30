@@ -5,6 +5,7 @@ const icons = createRequire(import.meta.url)('lucide');
 const escape = new MarkdownIt().utils.escapeHtml;
 const repo = 'https://github.com/Kolloge/TrustInCS';
 const topics = new Map([
+  ['MySQL 与 InnoDB 源码', ['Database', '索引 · MVCC · 日志 · 复制 · SQL']],
   ['JVM 与 HotSpot 源码', ['Cpu', '内存 · G1 · ZGC · JIT · 调优']],
   ['Spring 源码分析', ['Leaf', 'IoC · AOP · 事务 · MVC · Boot']],
   ['Java 并发编程', ['Workflow', 'AQS · 锁 · 线程池 · JUC']],
@@ -14,7 +15,6 @@ const topics = new Map([
   ['生产实践', ['Activity', '慢 SQL · 内存与流量']],
   ['系统设计实战', ['Blocks', '订单状态 · 事务补偿']],
   ['Java 与 Spring', ['Layers', '集合源码 · IoC · Spring']],
-  ['数据库', ['Database', 'InnoDB · 事务日志']],
   ['中间件', ['Boxes', 'Redis · RocketMQ · 搜索']],
   ['微服务与容器', ['Cloud', '服务治理 · Docker · RPC']],
   ['设计模式与领域建模', ['Shapes', '设计模式 · DDD']],

@@ -1,5 +1,7 @@
 # MySQL 基础
 
+源码延伸 · [索引访问](source/tree.md) · [MVCC 可见性](source/view.md) · [间隙锁实验](source/locks.md)
+
 ## 两条连接复现快照读、锁定读与条件扣减
 
 ![两条连接复现快照读、锁定读与条件扣减](../../figures/mysql-reads.svg)

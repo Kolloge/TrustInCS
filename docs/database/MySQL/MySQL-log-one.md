@@ -1,5 +1,7 @@
 # InnoDB redo log 与 binlog
 
+源码延伸 · [组提交](source/commit.md) · [崩溃恢复](source/recovery.md) · [复制进度](source/gtid.md)
+
 ## 一次 COMMIT 穿过了哪些持久化边界？
 
 ![一次 COMMIT 穿过了哪些持久化边界？](../../figures/mysql-log.svg)

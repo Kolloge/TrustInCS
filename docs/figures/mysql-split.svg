@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#47779a"/></marker></defs>
+<rect width="840" height="440" fill="#f4f8fc"/><g font-family="system-ui,sans-serif" text-anchor="middle">
+<text x="420" y="36" fill="#356688" font-size="18" font-weight="600">MySQL  8.4     /     05     ·     流程图     /     SPLIT</text>
+<rect x="24" y="117" width="238" height="66" rx="13" fill="#154978"/>
+<text x="143" y="157" fill="white" font-size="20" font-weight="600">尝试页内插入</text>
+<path d="M262 150 L299 150" stroke-width="3" stroke="#47779a" marker-end="url(#end)"/>
+<text x="143" y="101" fill="#173352" font-size="18" font-weight="600">01</text>
+<rect x="301" y="117" width="238" height="66" rx="13" fill="#154978"/>
+<text x="420" y="157" fill="white" font-size="20" font-weight="600">评估重组空间</text>
+<path d="M539 150 L576 150" stroke-width="3" stroke="#47779a" marker-end="url(#end)"/>
+<text x="420" y="101" fill="#173352" font-size="18" font-weight="600">02</text>
+<rect x="578" y="117" width="238" height="66" rx="13" fill="#154978"/>
+<text x="697" y="157" fill="white" font-size="20" font-weight="600">选择分裂点</text>
+<text x="697" y="101" fill="#173352" font-size="18" font-weight="600">03</text>
+<rect x="578" y="304" width="238" height="66" rx="13" fill="#08736a"/>
+<text x="697" y="344" fill="white" font-size="20" font-weight="600">分配新页</text>
+<path d="M578 337 L541 337" stroke-width="3" stroke="#47779a" marker-end="url(#end)"/>
+<text x="697" y="288" fill="#173352" font-size="18" font-weight="600">04</text>
+<rect x="301" y="304" width="238" height="66" rx="13" fill="#08736a"/>
+<text x="420" y="344" fill="white" font-size="20" font-weight="600">调整父节点</text>
+<path d="M301 337 L264 337" stroke-width="3" stroke="#47779a" marker-end="url(#end)"/>
+<text x="420" y="288" fill="#173352" font-size="18" font-weight="600">05</text>
+<rect x="24" y="304" width="238" height="66" rx="13" fill="#08736a"/>
+<text x="143" y="344" fill="white" font-size="20" font-weight="600">移动并插入</text>
+<text x="143" y="288" fill="#173352" font-size="18" font-weight="600">06</text>
+<path d="M697 185 L697 300" stroke-width="3" stroke="#47779a" marker-end="url(#end)"/>
+<text x="315" y="247" fill="#173352" font-size="18" font-weight="600">若重组后可插入，则无需分裂</text></g></svg>

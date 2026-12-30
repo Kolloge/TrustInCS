@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+<defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#47779a"/></marker></defs>
+<rect width="840" height="440" fill="#f4f8fc"/><g font-family="system-ui,sans-serif" text-anchor="middle">
+<text x="420" y="36" fill="#356688" font-size="18" font-weight="600">MySQL  8.4     /     07     ·     时序图     /     ISOLATION</text>
+<rect x="24" y="66" width="238" height="66" rx="13" fill="#154978"/>
+<text x="143" y="106" fill="white" font-size="20" font-weight="600">读者 A</text>
+<path d="M143 132V420" stroke="#7a9bb6" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="301" y="66" width="238" height="66" rx="13" fill="#154978"/>
+<text x="420" y="106" fill="white" font-size="20" font-weight="600">InnoDB</text>
+<path d="M420 132V420" stroke="#7a9bb6" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="578" y="66" width="238" height="66" rx="13" fill="#154978"/>
+<text x="697" y="106" fill="white" font-size="20" font-weight="600">写者 B</text>
+<path d="M697 132V420" stroke="#7a9bb6" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M143 190 L420 190" stroke-width="3" stroke="#47779a" marker-end="url(#end)"/>
+<text x="281.5" y="178" fill="#173352" font-size="19" font-weight="600">第一次普通读，建立视图</text>
+<path d="M697 260 L420 260" stroke-width="3" stroke="#47779a" marker-end="url(#end)"/>
+<text x="558.5" y="248" fill="#173352" font-size="19" font-weight="600">扣减并提交</text>
+<path d="M420 330 L143 330" stroke-width="3" stroke="#47779a" marker-end="url(#end)"/>
+<text x="281.5" y="318" fill="#173352" font-size="19" font-weight="600">RR 再读仍为 2</text>
+<path d="M420 400 L143 400" stroke-width="3" stroke="#47779a" marker-end="url(#end)"/>
+<text x="281.5" y="388" fill="#173352" font-size="19" font-weight="600">锁定读返回当前值 1</text></g></svg>
