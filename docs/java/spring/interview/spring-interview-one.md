@@ -1,5 +1,7 @@
 # Spring 相关面经
 
+[Spring 源码专题](../source/map.md) · [七种事务传播与 H2 行集对照](../source/propagation.md)
+
 ## 同一个对象，为什么查找安全却仍可能串单？
 
 假设 singleton 保存可变字段 currentOrder。线程 A 调用 getBean，写入 42；线程 B 拿到同一个引用，写入 43；A 继续处理时读到 43。即使每次查找都拿到了完全初始化的对象，请求隔离仍然失败。

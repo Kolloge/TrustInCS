@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" role="img">
+<title>事务异常  ·  在哪一层决定结果？</title><defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#506887"/></marker></defs>
+<rect width="720" height="470" rx="18" fill="#f8faff"/>
+<g text-anchor="middle" font-family="system-ui, sans-serif">
+<text x="360" y="38" font-size="21" fill="#152b4f" font-weight="650">事务异常  ·  在哪一层决定结果？</text>
+<rect x="31.0" y="70.0" width="320" height="68" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="191" y="99" font-size="18" fill="#2556cf" font-weight="650">调用是否跨过事务代理？</text>
+<text x="191" y="123" font-size="15" fill="#294260" font-weight="500">本图以代理模式为例</text>
+<rect x="422.0" y="82.0" width="266" height="44" rx="10" fill="#f1edff" stroke="#6443bb" stroke-opacity=".36"/>
+<text x="555" y="110" font-size="18" fill="#6443bb" font-weight="650">此方法不会新增事务</text>
+<polyline points="351,104 422,104" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="386" y="94" font-size="14" fill="#294260" font-weight="500">否</text>
+<polyline points="191,138 191,169" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<rect x="31.0" y="169.0" width="320" height="68" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="191" y="198" font-size="18" fill="#08796f" font-weight="650">方法是否匹配事务属性？</text>
+<text x="191" y="222" font-size="15" fill="#294260" font-weight="500">确定事务管理器与传播方式</text>
+<rect x="422.0" y="181.0" width="266" height="44" rx="10" fill="#f1edff" stroke="#6443bb" stroke-opacity=".36"/>
+<text x="555" y="209" font-size="18" fill="#6443bb" font-weight="650">直接调用业务方法</text>
+<polyline points="351,203 422,203" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="386" y="193" font-size="14" fill="#294260" font-weight="500">否</text>
+<polyline points="191,237 191,268" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<rect x="31.0" y="268.0" width="320" height="68" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="191" y="297" font-size="18" fill="#2556cf" font-weight="650">异常是否穿过拦截器？</text>
+<text x="191" y="321" font-size="15" fill="#294260" font-weight="500">未抛出也要检查回滚标记</text>
+<rect x="422.0" y="280.0" width="266" height="44" rx="10" fill="#f1edff" stroke="#6443bb" stroke-opacity=".36"/>
+<text x="555" y="308" font-size="18" fill="#6443bb" font-weight="650">进入正常提交路径</text>
+<polyline points="351,302 422,302" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="386" y="292" font-size="14" fill="#294260" font-weight="500">否</text>
+<polyline points="191,336 191,367" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<rect x="31.0" y="367.0" width="320" height="68" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="191" y="396" font-size="18" fill="#08796f" font-weight="650">检查异常类型与回滚规则</text>
+<text x="191" y="420" font-size="15" fill="#294260" font-weight="500">还要核对是否参与已有事务</text>
+<rect x="422.0" y="379.0" width="266" height="44" rx="10" fill="#fff2e4" stroke="#b64e15" stroke-opacity=".36"/>
+<text x="555" y="407" font-size="18" fill="#b64e15" font-weight="650">回滚或标记 rollback-only</text>
+<polyline points="351,401 422,401" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="386" y="391" font-size="14" fill="#294260" font-weight="500">匹配</text>
+</g></svg>

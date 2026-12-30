@@ -1,5 +1,7 @@
 # Spring 基础知识点
 
+[Spring 源码专题](../source/map.md) · [依赖注入的候选消歧](../source/inject.md)
+
 ## 从 getBean 追到一个可用的结算对象
 
 ![从 getBean 追到一个可用的结算对象](../../../figures/spring-bean.svg)

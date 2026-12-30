@@ -1,5 +1,7 @@
 # Spring 注解相关知识点-PostConstruct分析
 
+[Spring 源码专题](../source/map.md) · [Bean 初始化和销毁顺序](../source/lifecycle.md)
+
 ## 初始化回调在依赖注入前还是后？
 
 ![初始化回调在依赖注入前还是后？](../../../figures/spring-init.svg)

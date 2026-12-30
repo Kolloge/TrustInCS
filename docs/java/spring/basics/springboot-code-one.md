@@ -1,5 +1,7 @@
 # SpringBoot 相关知识点
 
+[Spring 源码专题](../source/map.md) · [Boot 3.4 自动配置发现路径](../source/imports.md)
+
 ## 自动配置没有生效，在哪个阶段找证据？
 
 ![自动配置没有生效，在哪个阶段找证据？](../../../figures/boot.svg)
