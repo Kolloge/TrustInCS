@@ -1,5 +1,25 @@
 # Git 基础操作
 
+## 索引里的文件和工作区里的文件可以不同
+
+实验在临时仓库中先写 first 并暂存，再用 second 覆盖工作区，然后提交。用 git show HEAD:note 读取提交中的 blob，结果仍为 first。git add 捕获当时的内容，后续编辑不会自动更新索引。
+
+| 想检查的变化 | 命令 | 比较对象 |
+| --- | --- | --- |
+| 尚未暂存 | git diff | 工作区与索引 |
+| 下次会提交 | git diff --cached | 索引与 HEAD |
+| 一次提交改了什么 | git show HEAD | 提交与父提交 |
+
+在脚本第一次 commit 前加 git diff 和 git diff --cached，核对同一路径的两组输出。初始提交还没有 HEAD，此时 --cached 会展示准备写入的全部新内容。脚本只操作新建临时目录，退出时自动清理。
+
+在仓库根目录运行 [实验源码](../../../labs/git-lab.sh)。环境依赖见 [实验指南](../../../labs/README.md)。
+
+```sh
+sh labs/git-lab.sh
+```
+
+继续阅读 [Git 修改提交用户账户及名称](git-change-user.md)。
+
 已有项目从 clone 开始，新项目才需要 init。协作前用 `git fetch origin` 更新远端引用，用 `git log --oneline HEAD..origin/main` 检查差异。提交前分别检查 git diff 与 git diff --cached，后者展示下次提交内容。下文删除分支的命令按需单独执行。
 
 ### 写在前面

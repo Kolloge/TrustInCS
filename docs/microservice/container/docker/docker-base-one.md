@@ -1,5 +1,20 @@
 # Docker基础概念
 
+## 同一个镜像启动两次，临时文件会共享吗？
+
+先用两个一次性 Linux 容器做对照。以下命令会拉取 Alpine 镜像，运行前确认本机 Docker context。
+
+```sh
+docker run --rm alpine:3.21 sh -c 'echo order42 >/tmp/state && cat /tmp/state'
+docker run --rm alpine:3.21 sh -c 'test ! -e /tmp/state && echo clean'
+```
+
+第一条在本容器可写层留下文件并打印内容，退出删除容器后，第二条从同一镜像创建独立可写层，预期打印 clean。若要共享数据，在临时目录中创建测试文件，再把同一个目录以只读方式挂载进两个容器。比较 mount 目标路径和实际读取结果。
+
+镜像层共享、进程隔离和数据持久化是三个问题。排查文件丢失时先用 docker inspect 核对 Mounts，再看程序实际写入路径和进程 UID，最后检查重建时是否复用了同一数据源。
+
+继续阅读 [Docker的基本操作](docker-base-two.md)。
+
 对 Linux 容器运行 `docker info`，记录存储驱动与 cgroup 版本。容器共享运行它的 Linux 内核，在 macOS 上通常由虚拟机提供该内核。镜像层可复用，删除容器会丢弃其可写层。需要跨容器保留的数据应单独设计卷和备份。
 
 ## Docker的相关概念

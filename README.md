@@ -6,6 +6,10 @@
 
 | 问题 | 阅读路线 |
 | --- | --- |
+| 为什么内部调用没开启事务？ | [Bean 生命周期](docs/java/spring/basics/spring-base-one.md) → [事务代理实验](docs/java/spring/interview/spring-interview-one.md) |
+| 同一事务为何先读到 2 再读到 1？ | [双会话实验](docs/database/MySQL/MySQL-base-one.md) → [提交与恢复](docs/database/MySQL/MySQL-log-one.md) |
+| Redis 多写一个字节会怎样？ | [编码转换](docs/midware/cache/redis/redis-base.md) → [版本回填](docs/midware/cache/redis/redis-qa.md) |
+| RocketMQ 扩容后哪些队列易主？ | [存储路径](docs/midware/mq/rocketmq/rocketmq-base.md) → [队列分配](docs/midware/mq/rocketmq/rocketmq-practice.md) → [重复消费](docs/midware/mq/rocketmq/rocketmq-interview.md) |
 | HashMap 何时会树化？ | [桶结构实验](labs/Buckets.java) → [树化流程图](docs/java/util/map/java-util-map-hashmap-code.md) → [并发加载时序](docs/java/util/map/java-util-map-concurrenthashmap-code.md) |
 | 消息确认丢失会怎样？ | [事务架构图](docs/cases/order.md) → [故障注入](docs/distributed/replay.md) → [双库实验](labs/outbox.py) |
 | 怎样验证检索效果？ | [检索架构](docs/ai/rag.md) → [排名评测](docs/ai/evaluation.md) → [工具权限](docs/ai/agent.md) |
@@ -16,6 +20,8 @@
 | AI 引用了错误文档？ | [检索诊断](docs/ai/rag.md) → [工具权限](docs/ai/agent.md) → [离线评分](docs/ai/evaluation.md) |
 
 ## 本地验证
+
+[实验指南](labs/README.md) 包含 Spring 代理、GC、MySQL、Redis 和 RocketMQ 实验的环境准备与验收条件。
 
 在仓库根目录使用 JDK 21 运行 `java labs/Counter.java`。两个虚拟线程先读后写得到 split=1，使用 merge 得到 atomic=2。虚拟线程用于创建任务，决定结果的是屏障和更新方式。参见 [JEP 444](https://openjdk.org/jeps/444)。
 

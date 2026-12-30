@@ -1,5 +1,27 @@
 # SpringCloud-Gateway基础原理及应用
 
+## 路由断言与路径改写在哪一步分开？
+
+在 Spring Cloud Gateway WebFlux 的 RoutePredicateHandlerMapping.lookupRoute 中观察候选路由与命中顺序，再到 FilteringWebHandler 查看全局过滤器和路由过滤器合并后的顺序。匹配完成后才进入选中路由的过滤链。下游收到的路径与断言使用的原始路径可能不同。
+
+### 用三类输入做回归
+
+| 请求 | 应核对的边界 |
+| --- | --- |
+| /orders/42 | 目标 routeId、改写后的路径、下游状态 |
+| /ordersX/42 | 相似前缀不能误入订单服务 |
+| /orders/ | 路径匹配器允许的形式与业务 ID 要求是否一致 |
+
+实验中的显式前缀检查还要求非空后缀。真实 Path 模式与这个 Python 条件有差异，尤其要测试尾斜杠和编码字符。若没有命中路由，记录没有任何出站调用；若已经转发却返回 404，核对下游路径。
+
+在仓库根目录运行 [实验源码](../../../../labs/routing.py)。环境依赖见 [实验指南](../../../../labs/README.md)。
+
+```sh
+python3 labs/routing.py
+```
+
+继续阅读 [SpringCloud-OpenFeign基础原理及应用](springcloud-openfeign.md)。
+
 本文自定义断言基于 WebFlux。先判断请求能否命中路由，再由过滤器修改请求或响应。例如测试 /orders/42 和 /ordersX/42 是否分别命中 /orders/**。记录最终 routeId 和下游收到的路径，避免把 RewritePath 的错误归为断言失败。事件循环上应避免阻塞 I/O。
 
 Gateway 根据请求条件选择目标路由，并在转发链上执行过滤器。

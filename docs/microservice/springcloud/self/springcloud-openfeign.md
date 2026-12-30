@@ -1,5 +1,26 @@
 # SpringCloud-OpenFeign基础原理及应用
 
+## 读超时不是整个业务调用的截止时间
+
+以 Spring Cloud OpenFeign 4.x 为例，先定位 FeignClientFactoryBean 为目标客户端构造的上下文，再查最终 Client、Request.Options、Retryer 与 ErrorDecoder。使用 contextId 区分同一服务的多个客户端。通过固定 URL 与服务发现两条路径分别验证，避免把选择实例的耗时归给响应读取。
+
+### 用桩服务区分四种失败
+
+- 连接拒绝通常很快失败；它不能模拟等待建立连接的完整超时。
+- 接收请求后延迟响应头，核对读取超时。
+- 响应体分段发送且间隔短，观察总耗时能否超过单次读取上限。
+- 返回可重试状态，记录实际发出的次数，并核对代理是否又重试。
+
+Spring Cloud OpenFeign 的默认 Retryer.NEVER_RETRY 与直接创建 Feign 客户端的默认行为可能不同。以下历史 Ribbon 配置不应照搬到 4.x。模型中的 150 ms 总预算用来推导上线验收条件，不能替代对具体 HTTP 客户端的测试。
+
+在仓库根目录运行 [实验源码](../../../../labs/routing.py)。环境依赖见 [实验指南](../../../../labs/README.md)。
+
+```sh
+python3 labs/routing.py
+```
+
+继续阅读 [Dubbo 调用超时后发生了什么](../../rpc/dubbo/dubbo-base-one.md)。
+
 按 [Spring Cloud OpenFeign 配置参考](https://docs.spring.io/spring-cloud-openfeign/reference/spring-cloud-openfeign.html) 核对 4.x 项目的 `spring.cloud.openfeign.client.config.<name>.connectTimeout` 和 readTimeout。用慢响应桩验证读取超时，连接拒绝和读取超时是不同故障。旧版属性请对照项目 BOM。
 
 ### 什么是OpenFeign
