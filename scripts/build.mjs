@@ -1,3 +1,5 @@
+import hljs from 'highlight.js';
+import {layout, icon} from './layout.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import MarkdownIt from 'markdown-it';
@@ -22,7 +24,7 @@ const index = [];
 const out = 'site';
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
-for (const asset of ['style.css', 'search.js']) fs.copyFileSync('scripts/' + asset, out + '/' + asset);
+for (const asset of ['style.css', 'search.js', 'stack.svg']) fs.copyFileSync('scripts/' + asset, out + '/' + asset);
 for (const { file, title, group } of pages) {
   const dir = path.dirname(file);
   const prefix = path.relative(dir, '.') || '.';
@@ -45,19 +47,31 @@ for (const { file, title, group } of pages) {
     fs.copyFileSync(target, path.join(out, target));
     return '<img loading="lazy" alt="' + escape(tokens[i].content) + '" src="' + escape(src) + '">';
   };
-  const body = read(file);
+  const body = read(file).replace(/\n---\s*\[返回 TrustInCS 目录\].*\s*$/, '');
+  const toc = [];
+  md.renderer.rules.heading_open = (tokens, i, opts, env, renderer) => {
+    const level = Number(tokens[i].tag[1]);
+    if (level >= 2 && level <= 4) {
+      const id = 'section-' + (toc.length + 1);
+      tokens[i].attrSet('id', id);
+      toc.push({id, level, text: tokens[i+1].content.replace(/\x60/g, '')});
+    }
+    return renderer.renderToken(tokens, i, opts);
+  };
+  md.renderer.rules.fence = (tokens, i) => {
+    const {content,info} = tokens[i];
+    const lang = info.trim().split(/\s/)[0] || 'text';
+    const language = lang==='shell' ? 'bash' : lang;
+    const code = hljs.getLanguage(language) ? hljs.highlight(content,{language}).value : escape(content);
+    return '<div class="snippet"><div>'+escape(lang)+'<button class="copy">'+icon('Copy')+'复制</button></div><pre><code>'+code+'</code></pre></div>';
+  };
   const html = md.render(body);
   if (file !== 'README.md') index.push({ title, group, url, text: body.replace(/\s+/g, ' ') });
-  const related = pages.filter(p => p.group === group && p.file !== file)
-    .map(p => '<a href="' + prefix + '/' + output(p.file) + '">' + escape(p.title) + '</a>').join('');
-  fs.writeFileSync(path.join(out, url), `<!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escape(title)} · TrustInCS</title><link rel="stylesheet" href="${prefix}/style.css">
-<header><a href="${prefix}/index.html">TrustInCS</a><span>${group}</span>
-<input type="search" placeholder="搜索全文…" aria-label="搜索全文"></header>
-<main><section hidden aria-live="polite"></section><article>${html}</article>
-${related ? '<nav><strong>同专题阅读</strong>' + related + '</nav>' : ''}</main>
-<script src="${prefix}/index.js"></script><script src="${prefix}/search.js"></script></html>`);
+  const routes = home.split('\n').filter(line=>line.startsWith('| ') && line.includes(']('))
+    .map(line=>[line.split('|')[1].trim(), ...Array.from(line.matchAll(/\[(.*?)\]\((.*?)\)/g),m=>m.slice(1))]);
+  const minutes = Math.ceil(body.length / 480);
+  fs.writeFileSync(path.join(out, url),layout({pages,prefix,file,group,title,html,toc,minutes,routes}));
 }
 fs.writeFileSync(out + '/index.js', 'const articles = ' + JSON.stringify(index) + ';');
+fs.appendFileSync(out + '/style.css',read('node_modules/highlight.js/styles/github-dark.min.css'));
 console.log(index.length, 'articles indexed');
