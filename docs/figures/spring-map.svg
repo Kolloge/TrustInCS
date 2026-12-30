@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 438" role="img">
+<title>Spring 应用  ·  启动与请求共享同一组组件</title><defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#506887"/></marker></defs>
+<rect width="720" height="438" rx="18" fill="#f8faff"/>
+<g text-anchor="middle" font-family="system-ui, sans-serif">
+<text x="360" y="38" font-size="21" fill="#152b4f" font-weight="650">Spring 应用  ·  启动与请求共享同一组组件</text>
+<rect x="25.0" y="70.0" width="200" height="68" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="125" y="99" font-size="18" fill="#2556cf" font-weight="650">配置类与导入</text>
+<text x="125" y="123" font-size="15" fill="#294260" font-weight="500">应用与 Boot 候选</text>
+<rect x="260.0" y="70.0" width="200" height="68" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="360" y="99" font-size="18" fill="#2556cf" font-weight="650">BeanDefinition</text>
+<text x="360" y="123" font-size="15" fill="#294260" font-weight="500">工厂后处理器</text>
+<rect x="495.0" y="70.0" width="200" height="68" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="595" y="99" font-size="18" fill="#2556cf" font-weight="650">容器中的实例</text>
+<text x="595" y="123" font-size="15" fill="#294260" font-weight="500">注入、初始化、代理</text>
+<polyline points="225,104 260,104" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<polyline points="460,104 495,104" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<polyline points="595,138 595,235 360,235 360,274" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="450" y="213" font-size="16" fill="#294260" font-weight="500">将代理注入控制器</text>
+<text x="88" y="206" font-size="18" fill="#294260" font-weight="500">请求路径</text>
+<rect x="25.0" y="276.0" width="200" height="68" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="125" y="305" font-size="18" fill="#08796f" font-weight="650">DispatcherServlet</text>
+<text x="125" y="329" font-size="15" fill="#294260" font-weight="500">映射与适配</text>
+<rect x="260.0" y="276.0" width="200" height="68" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="360" y="305" font-size="18" fill="#08796f" font-weight="650">Controller</text>
+<text x="360" y="329" font-size="15" fill="#294260" font-weight="500">绑定请求参数</text>
+<rect x="495.0" y="276.0" width="200" height="68" rx="10" fill="#f1edff" stroke="#6443bb" stroke-opacity=".36"/>
+<text x="595" y="305" font-size="18" fill="#6443bb" font-weight="650">Service 代理</text>
+<text x="595" y="329" font-size="15" fill="#294260" font-weight="500">事务与业务方法</text>
+<polyline points="225,310 260,310" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<polyline points="460,310 495,310" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="360" y="397" font-size="16" fill="#294260" font-weight="500">上方在启动时装配依赖。下方在每次请求时调用这些对象。</text>
+</g></svg>
