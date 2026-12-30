@@ -1,5 +1,9 @@
 # RocketMQ基础
 
+## 先区分客户端模型
+
+下文包含传统 Remoting 客户端、NameServer 和主从部署的历史说明。阅读 5.x 系统时先确认客户端协议、是否经过 Proxy、消费组类型和队列分配方式。用同一业务事件向两个不同订阅组投递，分别记录收到的事件号。组内分摊与跨组独立消费是两个问题。
+
 ## 基本概念
 
 ### 消息模型（Message Model）
@@ -428,3 +432,7 @@ IndexFile索引文件为用户提供通过“按照Message Key查询消息”的
 其中的索引数据包含了Key Hash/CommitLog Offset/Timestamp/NextIndex offset 这四个字段，一共20 Byte。NextIndex offset 即前面读出来的 slotValue，如果有 hash冲突，就可以用这个字段将所有冲突的索引用链表的方式串起来了。Timestamp记录的是消息storeTimestamp之间的差，并不是一个绝对的时间。整个Index File的结构如图，40 Byte 的Header用于保存一些总的统计信息，4*500W的 Slot Table并不保存真正的索引数据，而是保存每个槽位对应的单向链表的头。20*2000W 是真正的索引数据，即一个 Index File 可以保存 2000W个索引。
 
 “按照Message Key查询消息”的方式，RocketMQ的具体做法是，主要通过Broker端的QueryMessageProcessor业务处理器来查询，读取消息的过程就是用topic和key找到IndexFile索引文件中的一条记录，根据其中的commitLog offset从CommitLog文件中读取消息的实体内容。
+
+---
+
+[返回 TrustInCS 目录](../../../../README.md)

@@ -1,3 +1,7 @@
+# ArrayList源码解析
+
+JDK 8 源码阅读重点是 size 与容量的区别。默认构造器第一次 add 通常分配 10 个槽，显式传 0 第一次只需 1 个。两种情况下 add 后 size 都是 1，get(1) 都会越界。扩容倍率属于实现细节。已知批量规模时可用 ensureCapacity 减少复制。
+
 ## ArrayList源码解析
 
 ArrayList使用方法有三种。
@@ -375,3 +379,7 @@ public class ArrayList
     }
 }
 ```
+
+---
+
+[返回 TrustInCS 目录](../../../../README.md)

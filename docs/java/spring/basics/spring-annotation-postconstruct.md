@@ -1,3 +1,9 @@
+# Spring 注解相关知识点-PostConstruct分析
+
+## 先确定规范边界
+
+[Jakarta PostConstruct](https://jakarta.ee/specifications/annotations/2.1/apidocs/jakarta.annotation/jakarta/annotation/postconstruct) 规定同一个类只能有一个这样的回调。Spring 6 项目使用 jakarta.annotation 包。把有先后依赖的步骤放到同一个回调里显式调用。下文保留旧实现的多方法实验，用于解释观察结果。反射方法数组没有声明顺序保证。
+
 @PostConstruct很多人都不会陌生，很多人都会用PostConstruct来进行一些初始化相关的操作，被PostConstruct标注的方法会在对应的Bean完成依赖注入之后执行，所以并不是容器刷新完成后才执行，那么PostConstruct注解到底怎么生效的？接着往下说。
 
 先看个实际的简单的例子，并试着回答一下从Bean实例化开始分别都经历了哪些过程。
@@ -184,9 +190,9 @@ com.demo.demo.service.TestPost           : method C run!
 com.demo.demo.service.TestPost           : method A run!
 ```
 
-三次都是亲手跑的，不是我自己脑补写上去的，实际上这玩意就是随机的，也就是顺序不固定。那问题来了，为什么不固定？Spring写了个随机函数？允许我加粗个标题。
+三次运行观察到了不同顺序。这只能说明不能依赖该顺序。
 
-## 多个@PostConstruct标注方法顺序为什么是随机的？
+## 多个@PostConstruct标注方法顺序为什么没有保证？
 
 回到我们上面的InitDestroyAnnotationBeanPostProcessor后置处理器的buildLifecycleMetadata方法，我再贴一次
 
@@ -541,3 +547,7 @@ int Symbol::fast_compare(const Symbol* other) const {
    : ((uintptr_t)this == (uintptr_t) other) ? 0 : 1);
 }
 ```
+
+---
+
+[返回 TrustInCS 目录](../../../../README.md)

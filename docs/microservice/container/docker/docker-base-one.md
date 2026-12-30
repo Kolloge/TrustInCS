@@ -1,8 +1,12 @@
+# Docker基础概念
+
+对 Linux 容器运行 `docker info`，记录存储驱动与 cgroup 版本。容器共享运行它的 Linux 内核，在 macOS 上通常由虚拟机提供该内核。镜像层可复用，删除容器会丢弃其可写层。需要跨容器保留的数据应单独设计卷和备份。
+
 ## Docker的相关概念
 
 ### Docker是什么？
 
-Docker使用Go语言开发，基于Linux内核的cgroup，namespace，以及AUFS类的Union FS等技术，对进程进行封装隔离，属于 操作系统层面的虚拟化技术。由于隔离的进程独立于宿主和其它的隔离的进程，因此也称其为容器。Docker 在容器的基础上，进行了进一步的封装，从文件系统、网络互联到进程隔离等等，极大的简化了容器的创建和维护。使得 Docker 技术比虚拟机技术更为轻便、快捷。
+Docker使用Go语言开发，基于Linux内核的cgroup，namespace，以及分层文件系统等技术，对进程进行封装隔离，属于 操作系统层面的虚拟化技术。由于隔离的进程独立于宿主和其它的隔离的进程，因此也称其为容器。Docker 在容器的基础上，进行了进一步的封装，从文件系统、网络互联到进程隔离等等，极大的简化了容器的创建和维护。使得 Docker 技术比虚拟机技术更为轻便、快捷。
 
 ### Docker和虚拟机区别
 
@@ -78,3 +82,7 @@ Docker Registry 公开服务是开放给用户使用、允许用户管理镜像�
 **私有 Docker Registry**
 
 除了使用公开服务外，用户还可以在本地搭建私有 Docker Registry。Docker 官方提供了 Docker Registry 镜像，可以直接使用做为私有 Registry 服务。
+
+---
+
+[返回 TrustInCS 目录](../../../../README.md)

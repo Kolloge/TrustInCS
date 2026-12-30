@@ -1,13 +1,19 @@
-### Git 获取当前用户名
-- git config user.name
+# Git 修改提交用户账户及名称
 
-### Git 获取当前用户邮箱
-- git config user.email
+在目标仓库中先查生效值与来源，再按仓库设置提交身份。以下邮箱为示例，公开提交时可使用 GitHub 提供的 noreply 地址。
 
-### Git 修改当前用户名
-- git config user.name "Kolloge"
+```sh
+git config --show-origin --get user.name
+git config --show-origin --get user.email
+git config --local user.name "Example Contributor"
+git config --local user.email "contributor@example.org"
+git var GIT_AUTHOR_IDENT
+```
 
-### Git 修改当前用户邮箱
-- git config user.email "harweychao@gmail.com"
+修改只影响后续提交。若推送被拒绝，应检查远端地址、登录身份和仓库写权限。提交作者与认证账号可以不同。
 
 
+
+---
+
+[返回 TrustInCS 目录](../../../README.md)

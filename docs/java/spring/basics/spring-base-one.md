@@ -1,3 +1,9 @@
+# Spring 基础知识点
+
+## 从依赖图验证作用域
+
+把 prototype Bean 直接注入 singleton 的构造器，连续调用两次业务方法，比较依赖的对象标识。构造注入只在创建这个 singleton 时解析一次。若每次调用都要新对象，注入 ObjectProvider 并在方法中调用 getObject。再核对对象的释放责任，特别是持有文件或连接的 prototype。
+
 ### Spring 基础知识汇总
 
 #### Spring有哪些模块？
@@ -249,3 +255,7 @@ public class InfoDemo {
 - 在Spring中后置处理器分为：BeanFactory后置处理器和Bean后置处理器。其实后置处理器这种机制主要是为了在实例化对象之后进行一系列的操作。
 - BeanFactory后置处理器：实例化BeanFactory之后进行的扫描操作由后置处理器进行。
 - Bean后置处理器：实例化一个bean之后，使用后置处理器对对象进行加工，如以来注入，aop等操作。
+
+---
+
+[返回 TrustInCS 目录](../../../../README.md)

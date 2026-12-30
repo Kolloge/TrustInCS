@@ -1,3 +1,9 @@
+# SpringBoot 相关知识点
+
+## 跟踪自动配置的三个断点
+
+以 Boot 3 为例，在 SpringApplication.run、上下文 refresh 和业务 Bean 构造器处记录顺序。打开 `--debug` 检查条件报告，分别测试缺少依赖、用户已定义同类型 Bean 和属性关闭三种情况。定位自动配置候选时查找 `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`。下方旧版源码中的 spring.factories 加载路径需按版本核对。
+
 ## SpringBoot的启动类
 对于一个普通的SpringBoot项目而言，都会在项目包目录下存在一个包含main方法的启动类，作为入口，我们的分析也是从这里开始。首先注解@SpringBootApplication就有很多需要讲的，这个放在后面进行。
 
@@ -249,3 +255,7 @@ public abstract class AbstractApplicationContext  {
     }
 }
 ```
+
+---
+
+[返回 TrustInCS 目录](../../../../README.md)

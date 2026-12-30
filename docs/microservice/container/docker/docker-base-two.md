@@ -1,4 +1,9 @@
 # Docker的基本操作
+
+## 在隔离的本地环境练习
+
+先检查 docker context show。运行 `docker run --name trust-demo -d -p 127.0.0.1:18080:80 nginx:alpine`，通过 curl http://127.0.0.1:18080 验证，然后查看 docker logs trust-demo。结束时仅停止并删除自己创建的 trust-demo。下文终端输出来自旧环境，批量删除与推送示例不要整段执行。
+
 ## 镜像
 ### 镜像拉取
 镜像的拉取主要是使用docker pull命令，从Docker镜像仓库获取镜像。很多相关的优质镜像可以访问 https://hub.docker.com/ 或者采用docker search命令
@@ -409,3 +414,7 @@ docker search usrname
 NAME                         DESCRIPTION   STARS     OFFICIAL   AUTOMATED
 usrname/rocketmq-dashboard                 0  
 ```
+
+---
+
+[返回 TrustInCS 目录](../../../../README.md)

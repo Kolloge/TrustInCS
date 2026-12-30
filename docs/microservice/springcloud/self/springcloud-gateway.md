@@ -1,4 +1,8 @@
-### 什么是Gateway
+# SpringCloud-Gateway基础原理及应用
+
+本文自定义断言基于 WebFlux。先判断请求能否命中路由，再由过滤器修改请求或响应。例如测试 /orders/42 和 /ordersX/42 是否分别命中 /orders/**。记录最终 routeId 和下游收到的路径，避免把 RewritePath 的错误归为断言失败。事件循环上应避免阻塞 I/O。
+
+Gateway 根据请求条件选择目标路由，并在转发链上执行过滤器。
 
 ### 自定义断言
 
@@ -144,3 +148,7 @@ public class RouteDefinitionRouteLocator implements RouteLocator, BeanFactoryAwa
     }
 }
 ```
+
+---
+
+[返回 TrustInCS 目录](../../../../README.md)

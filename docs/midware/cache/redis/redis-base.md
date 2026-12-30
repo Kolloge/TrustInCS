@@ -1,5 +1,9 @@
 # Redis基础
 
+## 用实际编码验证数据结构
+
+在隔离实例中执行 `HSET trust:demo name cup`，再执行 `TYPE trust:demo`、`OBJECT ENCODING trust:demo` 和 `MEMORY USAGE trust:demo`。增加长字段后复测。逻辑类型仍为 hash，内部编码可能变化。Redis 7 小型哈希可采用 listpack，具体阈值由配置决定。旧源码里的结构体布局不能直接用于估算当前实例内存。
+
 ## 基础相关概念
 
 ### Redis相关数据结构
@@ -300,3 +304,7 @@ static void _dictRehashStep(dict *d) {
 **参考**
 
 1.《Redis源码剖析与实战》
+
+---
+
+[返回 TrustInCS 目录](../../../../README.md)

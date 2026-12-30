@@ -1,6 +1,10 @@
+# SpringCloud-OpenFeign基础原理及应用
+
+按 [Spring Cloud OpenFeign 配置参考](https://docs.spring.io/spring-cloud-openfeign/reference/spring-cloud-openfeign.html) 核对 4.x 项目的 `spring.cloud.openfeign.client.config.<name>.connectTimeout` 和 readTimeout。用慢响应桩验证读取超时，连接拒绝和读取超时是不同故障。旧版属性请对照项目 BOM。
+
 ### 什么是OpenFeign
 
-OpenFeign是Spring在netflix宣布后续不再更新Feign之后自己基于Feign功能升级的微服务调用组件，在2020版之前内置了netflix的Ribbon，但是我们知道Ribbon其实也是停止了更新，所以2020及之后版本也是移除了Ribbon。文章以下内容将2020之前版本称之为旧版本，之后版本称之为新版本，OpenFeign就直接叫Feign。同样的其实netflix的Hystrix也是一样的结果。
+Spring Cloud OpenFeign 将 Feign 与 Spring 的注解、编码器和客户端配置集成。下文以 Spring Cloud 2020 为历史分界讨论 Ribbon 迁移。
 
 ### OpenFeign的用法
 
@@ -202,3 +206,7 @@ feign:
         connectTimeout: 2000
         readTimeout: 6000
 ```
+
+---
+
+[返回 TrustInCS 目录](../../../../README.md)

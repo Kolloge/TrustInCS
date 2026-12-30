@@ -1,16 +1,31 @@
-- redo log日志：重做日志InnoDB引擎特有的。一般用于MySQL异常重启后恢复数据
-  - 记录的是物理日志：某页的某个字段修改后的值（page id  record offset （filed，value））类似于这种格式
-  - 循环写
-- binlog日志：归档日志MySQL的Server层实现的，因此所有存储引擎都可以使用。一般用于恢复到某一时刻数据
-  - 追加写，一个文件写满之后，会创建一个新页
-  - 记录的是逻辑日志：有三种模式：
-    - row模式：记录的是每行数据的变化
-    - statement：记录的就是sql
-    - mixed：前两种模式的混合：
-  - statement模式下的日志，用来恢复数据的时候，会使原来sql里的一些函数生成的数值发生变化（如：uuid(),now()）导致数据不一致
-  - row模式下会使日志量翻倍
-  - 因此mixed模式就是要使记录日志时可以根据不同sql，自动选择适用的日志格式
-  - redo log和 binlog都开启的情况下：
-  - 为了保证数据的一致性，更新数据时采用两段提交的方式：数据库更新数据时，先把要更新的那行数据所在的数据页读到内存中（如果已存在直接返回），找到对应的数据，执行更新操作生成一行新的数据，然后插入到内存中。
-  在更新数据的同时更新redo log，此时redo log处于prepare状态，然后再写binlog，binlog写入磁盘后将redo log的状态修改为commit。
-这样做的好处就是，如果MySQL崩溃重启后，在恢复数据时，可以根据redo log的状态和binlog的内容 来抉择部分数据是需要更新还是回滚。
+# InnoDB redo log 与 binlog
+
+假设库存从 10 扣到 9，事务已提交，数据页还没写回表空间，数据库此时崩溃。只要对应的重做记录已持久化，InnoDB 就能在恢复时重放必要的页面修改。
+
+| 日志 | 谁维护 | 回答的问题 |
+| --- | --- | --- |
+| redo log | InnoDB | 崩溃后怎样恢复尚未写回的数据页？ |
+| undo log | InnoDB | 回滚或一致性读取需要的旧版本从哪里来？ |
+| binlog | MySQL Server | 如何复制变更，或从备份继续恢复到目标时间点？ |
+
+redo 空间在检查点推进后可循环复用。binlog 按文件追加和轮换。要恢复误删前的数据，需要可用的基础备份和之后连续的二进制日志，不能只依赖 redo。
+
+## 为什么需要两阶段提交？
+
+以开启 binlog 的普通 InnoDB 事务为例，简化顺序如下。
+
+1. InnoDB 准备提交，事务进入 prepare 状态。
+2. Server 写入事务的 binlog 事件。
+3. InnoDB 完成提交。
+
+若在第二步附近崩溃，恢复时要核对处于 prepare 状态的事务是否有完整的 binlog 提交记录。有对应记录则提交，否则回滚。写入和持久化之间还存在差别，分析断电风险需要结合 sync_binlog 和 innodb_flush_log_at_trx_commit 的配置。
+
+## 一条 SQL 会产生多少日志？
+
+STATEMENT 记录语句，使用 UUID() 等非确定性函数时重放可能产生不同结果。ROW 记录行变更，MIXED 可按语句切换。一次更新十万行时，ROW 的体积受影响行数、行宽和行镜像配置影响，没有固定倍数。
+
+[MySQL 8.4 二进制日志](https://dev.mysql.com/doc/refman/8.4/en/binary-log.html)
+
+---
+
+[返回 TrustInCS 目录](../../../README.md)

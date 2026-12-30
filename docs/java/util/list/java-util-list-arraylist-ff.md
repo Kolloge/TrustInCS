@@ -1,3 +1,9 @@
+# ArrayList 快速失败机制分析及经典问题回顾
+
+## 一个容易漏掉的反例
+
+对 [A, B] 使用增强 for，处理 A 时直接从列表删除 A。此时游标为 1，size 也为 1，常见 OpenJDK 实现的 hasNext 会结束遍历，B 被跳过。把列表换成三个元素，下一次 next 才有机会检查 modCount。应断言结果集合和处理次数，使用迭代器自身的 remove 或 removeIf。
+
 ### 简单的一个ArrayList案例
 
 ```java
@@ -295,3 +301,6 @@ private class Itr implements Iterator<E> {
 6. 同时由于满足if条件，list中删除了这个元素，modCount+1，size-1，此时cursor=2，size=2，modCount=4，expectedModCount=3
 7. 再次hasNext判断，cursor == size，while循环结束，其实倒数第二个元素删除时，list的size减了1，正好和迭代器当前记录的下一个元素位置一致，导致迭代器判断已经迭代结束，而没有走到next方法中去触发快速失败。
 
+---
+
+[返回 TrustInCS 目录](../../../../README.md)

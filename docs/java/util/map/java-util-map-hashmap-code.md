@@ -1,3 +1,9 @@
+# HashMap源码解析
+
+## 第八次插入就会树化吗？
+
+按 JDK 8 的 putVal 计数，向已有 8 个不同键的链表末尾追加第 9 个碰撞键才触发树化检查。表长小于 64 时优先扩容。对照实验可令键的 hashCode 恒为 1，equals 按编号判断，分别用初始容量 16 和 64 在 treeifyBin 设置断点。覆盖已有键不会使节点数增加。
+
 ## HashMap源码解析
 ### HashMap关键变量及方法
 ```java
@@ -409,3 +415,7 @@ public class HashMap<K,V> extends AbstractMap<K,V> implements Map<K,V>, Cloneabl
     }
 }
 ```
+
+---
+
+[返回 TrustInCS 目录](../../../../README.md)

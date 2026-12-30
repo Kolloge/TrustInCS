@@ -1,13 +1,17 @@
-### Spring 常见面试题
+# Spring 相关面经
 
-#### BeanFactory和FactoryBean的区别
+## BeanFactory、FactoryBean 和 ObjectFactory
 
-#### ObjectFactory和BeanFactory的区别？
-- ObjectFactory和BeanFactory都提供了依赖查找的能力
-- ObjectFactory仅关注一个或一种类型的Bean依赖查找，但是其提供的能力并不是由自身进行实现。ObjectFactoryCreatingFactoryBean这个通过FactoryBean生成ObjectFactory的实现里，在通过FactoryBean获取ObjectFactory实例时实际上返回的的是TargetBeanObjectFactory，TargetBeanObjectFactory作为内部类实现了ObjectFactory接口，而TargetBeanObjectFactory内部自身持有了一个BeanFactory，TargetBeanObjectFactory重写了getObject方法，方法内调用的还是BeanFactory的getBean，所以底层的能力输出还是依靠的BeanFactory。
-- 而对BeanFactory而言其提供了单一类型，集合类型以及层次性等多种依赖查找方式。
+BeanFactory 按名称或类型查找对象。FactoryBean 封装产品创建过程。假设名为 client 的工厂实现了 FactoryBean，getBean("client") 返回产品，getBean("&client") 返回工厂本身。ObjectFactory 的 getObject 则是按需取得依赖的窄接口。
 
-#### BeanFactory#getBean操作是否是线程安全的？
-- 是线程安全的，因为在操作过程中会增加互斥锁。
-- 在DefaultListableBeanFactory中对于存放和更新操作时使用了synchronized关键字将beanDefinitionMap加了锁。
+## 容器能替业务对象保证线程安全吗？
 
+常规并发查找中，容器协调单例创建和发布。两个请求拿到同一个 Bean 后，方法调用不会自动串行化。若 Bean 用实例字段保存当前用户，线程 A 写入后线程 B 可以覆盖它。
+
+用两个线程在写入后等待同一屏障，再读取字段。至少一个请求会读错。改用方法参数传递用户，再跑同样的交错。另见 [并发计数实验](../../util/map/java-util-map-concurrenthashmap-code.md)。
+
+
+
+---
+
+[返回 TrustInCS 目录](../../../../README.md)

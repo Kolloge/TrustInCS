@@ -1,0 +1,5 @@
+[
+  {"question":"库存扣减如何去重？","allowed":["stock","gc"],"gold":["stock"],"retrieved":["gc","stock"],"citations":["stock"],"correct":true,"abstain":false},
+  {"question":"GC 暂停怎么查？","allowed":["gc"],"gold":["gc"],"retrieved":["gc"],"citations":["gc"],"correct":true,"abstain":false},
+  {"question":"另一租户的订单金额？","allowed":["gc"],"gold":[],"retrieved":[],"citations":[],"correct":false,"abstain":true}
+]
