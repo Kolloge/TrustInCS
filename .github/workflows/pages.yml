@@ -83,6 +83,7 @@ jobs:
           cache: maven
       - run: pip install -r labs/requirements.txt
       - run: |
+          python3 labs/mysql/isolation.py
           python3 labs/mysql_reads.py
           python3 labs/mysql_plan.py
           python3 labs/mysql_deadlock.py
@@ -97,8 +98,15 @@ jobs:
       - name: Verify Spring source labs
         timeout-minutes: 6
         run: mvn -B -ntp -f labs/spring/pom.xml clean test
+  mysql-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify MySQL replication and crash recovery
+        run: bash labs/mysql/topology.sh
   deploy:
-    needs: [verify, integrations]
+    needs: [verify, integrations, mysql-recovery]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
