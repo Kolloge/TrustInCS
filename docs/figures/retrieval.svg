@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 434" role="img">
+<title>检索与评测  ·  将召回和生成分开定位</title><defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#506887"/></marker></defs>
+<rect width="720" height="434" rx="18" fill="#f8faff"/>
+<g text-anchor="middle" font-family="system-ui, sans-serif">
+<text x="360" y="38" font-size="21" fill="#152b4f" font-weight="650">检索与评测  ·  将召回和生成分开定位</text>
+<rect x="37.0" y="66.0" width="246" height="68" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="160" y="95" font-size="18" fill="#2556cf" font-weight="650">文章与权限</text>
+<text x="160" y="119" font-size="15" fill="#294260" font-weight="500">文档路径 + 允许集合</text>
+<rect x="421.0" y="66.0" width="260" height="68" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="551" y="95" font-size="18" fill="#2556cf" font-weight="650">用户问题</text>
+<text x="551" y="119" font-size="15" fill="#294260" font-weight="500">中文双字 + 英文标识符</text>
+<polyline points="160,134 160,185" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<polyline points="551,134 551,185" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<rect x="37.0" y="186.0" width="246" height="68" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="160" y="215" font-size="18" fill="#08796f" font-weight="650">授权语料切块</text>
+<text x="160" y="239" font-size="15" fill="#294260" font-weight="500">标题、段落与词频</text>
+<rect x="421.0" y="186.0" width="260" height="68" rx="10" fill="#f1edff" stroke="#6443bb" stroke-opacity=".36"/>
+<text x="551" y="215" font-size="18" fill="#6443bb" font-weight="650">BM25 排序</text>
+<text x="551" y="239" font-size="15" fill="#294260" font-weight="500">每篇取最高分段落</text>
+<polyline points="283,220 421,220" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="352" y="208" font-size="17" fill="#294260" font-weight="500">可见片段</text>
+<polyline points="551,254 551,318" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<rect x="421.0" y="319.0" width="260" height="68" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="551" y="348" font-size="18" fill="#08796f" font-weight="650">Top 3 证据</text>
+<text x="551" y="372" font-size="15" fill="#294260" font-weight="500">Hit@3 · MRR@3</text>
+<polyline points="421,353 283,353" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="6" marker-end="url(#tip)"/>
+<text x="352" y="341" font-size="17" fill="#294260" font-weight="500">另行评测</text>
+<rect x="37.0" y="319.0" width="246" height="68" rx="10" fill="#fff2e4" stroke="#b64e15" stroke-opacity=".36"/>
+<text x="160" y="348" font-size="18" fill="#b64e15" font-weight="650">答案与引用</text>
+<text x="160" y="372" font-size="15" fill="#294260" font-weight="500">人工判定 + 引用检查</text>
+</g></svg>

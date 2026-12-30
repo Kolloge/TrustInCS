@@ -4,6 +4,40 @@
 
 按 JDK 8 的 putVal 计数，向已有 8 个不同键的链表末尾追加第 9 个碰撞键才触发树化检查。表长小于 64 时优先扩容。对照实验可令键的 hashCode 恒为 1，equals 按编号判断，分别用初始容量 16 和 64 在 treeifyBin 设置断点。覆盖已有键不会使节点数增加。
 
+## 沿着 putVal 跑两组对照实验
+
+![第九个碰撞键的追加和树化判断](../../../figures/buckets.svg)
+
+先把键的哈希固定为 1，让扩容无法把它们分开。下面的实验用 record 的编号区分键。第 8 次插入后还会用相同编号覆盖一次，验证 size 仍为 8。
+
+在仓库根目录用 OpenJDK 21 运行 [Buckets.java](../../../../labs/Buckets.java)。
+
+```sh
+java labs/Buckets.java
+```
+
+| 初始容量 | 8 个键 | 9 个键 | 10 个键 | 11 个键 |
+| --- | --- | --- | --- | --- |
+| 16 | 链表 | 扩到 32 | 扩到 64 | 树 |
+| 64 | 链表 | 树 | 树 | 树 |
+
+打开 [OpenJDK 21 HashMap](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/java/util/HashMap.java)，跟踪 putVal 的尾插分支。遍历到原有第一个节点时 binCount 是 0，到第八个节点时是 7。此时新节点已经接在尾部，条件 `binCount >= TREEIFY_THRESHOLD - 1` 才成立。treeifyBin 内部发现表长不足时调用 resize，随即返回。即使这次刚好扩到 64，也不会接着转换。
+
+实验统计 entrySet 中运行时类型名为 TreeNode 的条目数。表长变化由源码路径推导，程序没有反射读取 table。其他 JDK 实现可以采用不同的节点类型。这里讨论的是 put 路径，不能把第 9 次的结论机械套给 computeIfAbsent。
+
+## 为什么扩容可以把一棵树拆回两条链？
+
+把散列值改为 1 和 65，各放五个。两者都小于 65536，经过高位扰动后保持原值。表长 64 时掩码为 63，两者落在桶 1。翻倍后只多检查一位。
+
+```text
+ 1 & 63 = 1      1 & 64 =  0    留在桶 1
+65 & 63 = 1     65 & 64 = 64    移到桶 65
+```
+
+实验再插入 38 个不冲突的键，总数达到 48，恰好等于默认负载因子下的阈值。第 49 个键触发扩容。沿 resize 进入 TreeNode.split，两组各 5 个节点，都不超过 UNTREEIFY_THRESHOLD 的 6，走 untreeify。程序最后逐键读取并校验值，避免只检查结构却漏掉数据丢失。
+
+若改成 3 个低位键和 7 个高位键，预测树节点数应为 7。先修改实验末尾断言，再跑一次。注意 split 的计数规则只描述扩容分裂，单独调用 remove 还有树形结构判断。
+
 ## HashMap源码解析
 ### HashMap关键变量及方法
 ```java

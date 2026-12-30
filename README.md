@@ -6,6 +6,9 @@
 
 | 问题 | 阅读路线 |
 | --- | --- |
+| HashMap 何时会树化？ | [桶结构实验](labs/Buckets.java) → [树化流程图](docs/java/util/map/java-util-map-hashmap-code.md) → [并发加载时序](docs/java/util/map/java-util-map-concurrenthashmap-code.md) |
+| 消息确认丢失会怎样？ | [事务架构图](docs/cases/order.md) → [故障注入](docs/distributed/replay.md) → [双库实验](labs/outbox.py) |
+| 怎样验证检索效果？ | [检索架构](docs/ai/rag.md) → [排名评测](docs/ai/evaluation.md) → [工具权限](docs/ai/agent.md) |
 | 两个线程为什么只加了一次？ | [复现实验](labs/Counter.java) → [ConcurrentHashMap](docs/java/util/map/java-util-map-concurrenthashmap-code.md) → [Map 问答](docs/java/util/map/java-util-map-interview.md) |
 | 接口变慢是 GC 引起的吗？ | [对象生命周期](docs/java/jvm/java-jvm-runtime-area.md) → [回收算法](docs/java/jvm/java-jvm-gc-detail.md) → [日志实验](docs/java/jvm/java-jvm-tuning.md) |
 | 支付成功后库存为什么不对？ | [订单案例](docs/cases/order.md) → [重复消费](docs/midware/mq/rocketmq/rocketmq-interview.md) → [缓存竞态](docs/midware/cache/redis/redis-qa.md) |

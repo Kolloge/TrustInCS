@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 414" role="img">
+<title>HashMap.putVal  ·  已有 8 个节点的链表桶</title><defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#506887"/></marker></defs>
+<rect width="720" height="414" rx="18" fill="#f8faff"/>
+<g text-anchor="middle" font-family="system-ui, sans-serif">
+<text x="360" y="38" font-size="21" fill="#152b4f" font-weight="650">HashMap.putVal  ·  已有 8 个节点的链表桶</text>
+<rect x="228.0" y="66.0" width="264" height="44" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="360" y="94" font-size="18" fill="#2556cf" font-weight="650">遍历链表，找到相同键？</text>
+<polyline points="228,88 137,88 137,149" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="180" y="78" font-size="17" fill="#294260" font-weight="500">是</text>
+<rect x="28.0" y="152.0" width="218" height="68" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="137" y="181" font-size="18" fill="#08796f" font-weight="650">替换旧值</text>
+<text x="137" y="205" font-size="15" fill="#294260" font-weight="500">节点数保持不变</text>
+<polyline points="360,110 360,164" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="385" y="143" font-size="17" fill="#294260" font-weight="500">否</text>
+<rect x="256.0" y="164.0" width="208" height="44" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="360" y="192" font-size="18" fill="#2556cf" font-weight="650">追加第 9 个节点</text>
+<polyline points="360,208 360,246" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<rect x="238.0" y="247.0" width="244" height="44" rx="10" fill="#f1edff" stroke="#6443bb" stroke-opacity=".36"/>
+<text x="360" y="275" font-size="18" fill="#6443bb" font-weight="650">当前表长至少为 64？</text>
+<polyline points="238,269 137,269 137,320" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="186" y="258" font-size="17" fill="#294260" font-weight="500">否</text>
+<polyline points="482,269 575,269 575,320" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="530" y="258" font-size="17" fill="#294260" font-weight="500">是</text>
+<rect x="22.0" y="322.0" width="230" height="68" rx="10" fill="#fff2e4" stroke="#b64e15" stroke-opacity=".36"/>
+<text x="137" y="351" font-size="18" fill="#b64e15" font-weight="650">resize</text>
+<text x="137" y="375" font-size="15" fill="#294260" font-weight="500">可能重新分散到两个桶</text>
+<rect x="460.0" y="322.0" width="230" height="68" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="575" y="351" font-size="18" fill="#08796f" font-weight="650">treeify</text>
+<text x="575" y="375" font-size="15" fill="#294260" font-weight="500">转换为红黑树节点</text>
+</g></svg>

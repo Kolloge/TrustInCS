@@ -23,6 +23,12 @@ jobs:
           java-version: '21'
       - run: |
           python3 scripts/check.py
+          java labs/Buckets.java
+          java labs/Compute.java
+          python3 labs/outbox.py
+          python3 labs/quorum.py
+          python3 labs/retrieve.py
+          python3 labs/agent.py
           java labs/Counter.java
           java labs/Fanout.java
           javac -d "$RUNNER_TEMP" labs/Heap.java

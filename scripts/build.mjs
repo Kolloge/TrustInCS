@@ -42,10 +42,12 @@ for (const { file, title, group } of pages) {
   md.renderer.rules.image = (tokens, i) => {
     const src = tokens[i].attrGet('src');
     const target = path.join(dir, src);
-    if (!target.startsWith('docs/') || !/\.(png|webp|jpg)$/i.test(target)) throw Error(src);
+    if (!target.startsWith('docs/') || !/\.(png|webp|jpg|svg)$/i.test(target)) throw Error(src);
     fs.mkdirSync(path.join(out, path.dirname(target)), { recursive: true });
     fs.copyFileSync(target, path.join(out, target));
-    return '<img loading="lazy" alt="' + escape(tokens[i].content) + '" src="' + escape(src) + '">';
+    const diagram = src.endsWith('.svg');
+    const img = '<img loading="lazy" alt="' + escape(tokens[i].content) + '" src="' + escape(src) + '">';
+    return diagram ? '<a class="diagram" href="' + escape(src) + '" target="_blank" rel="noopener">' + img + '<span>在新窗口查看大图 ↗</span></a>' : img;
   };
   const body = read(file).replace(/\n---\s*\[返回 TrustInCS 目录\].*\s*$/, '');
   const toc = [];

@@ -1,5 +1,6 @@
 """Check the article inventory and inline relative links used by TrustInCS."""
 import re
+from xml.etree import ElementTree
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -28,6 +29,11 @@ for page in [home, *articles]:
             links += 1
             if not target.is_file():
                 errors.append(f"{page}:{number}: missing {raw}")
+            elif target.suffix == ".svg":
+                try:
+                    ElementTree.parse(target)
+                except ElementTree.ParseError as exc:
+                    errors.append(f"{page}:{number}: invalid SVG {exc}")
             if page == home:
                 indexed.add(target)
     if fence is not None:

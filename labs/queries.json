@@ -1,0 +1,38 @@
+[
+  [
+    "HashMap 碰撞键 treeifyBin",
+    "java/util/map/java-util-map-hashmap-code.md"
+  ],
+  [
+    "支付后库存事件回放",
+    "distributed/replay.md"
+  ],
+  [
+    "虚拟线程 连接池 许可",
+    "modern-java/virtual.md"
+  ],
+  [
+    "RAG 检索失败",
+    "ai/rag.md"
+  ],
+  [
+    "慢 SQL 索引排序",
+    "operations/sql.md"
+  ],
+  [
+    "缓存旁路 回填旧值",
+    "midware/cache/redis/redis-qa.md"
+  ],
+  [
+    "第九个键树化",
+    "java/util/map/java-util-map-hashmap-code.md"
+  ],
+  [
+    "消息重复投递",
+    "midware/mq/rocketmq/rocketmq-interview.md"
+  ],
+  [
+    "连接池等待时间",
+    "modern-java/virtual.md"
+  ]
+]

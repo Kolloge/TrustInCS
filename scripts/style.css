@@ -147,3 +147,6 @@ pre{font-size:13px}
 .compact[open] summary::after{content:"−"}
 .hero p{text-wrap:balance}
 @media(max-width:650px){.menu,.git,.find{min-height:44px;justify-content:center}.bar{gap:12px}.compact a{padding:10px 14px}}
+.diagram{display:block;max-width:720px;margin:24px auto;text-align:right;font-size:13px}
+.diagram img{display:block;width:100%;border-radius:12px;border:1px solid var(--line);cursor:zoom-in}
+.diagram span{display:inline-block;margin-top:5px}
