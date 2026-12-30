@@ -4,8 +4,8 @@ import MarkdownIt from 'markdown-it';
 const icons = createRequire(import.meta.url)('lucide');
 const escape = new MarkdownIt().utils.escapeHtml;
 const repo = 'https://github.com/Kolloge/TrustInCS';
-const symbols = ['Coffee','Network','BrainCircuit','Activity','Blocks','Layers','Database','Boxes','Cloud','Shapes','GitBranch','ClipboardList'];
-const descriptions = ['虚拟线程 · 结构化并发','一致性协议 · 事件回放','RAG · Agent · 模型评测','慢 SQL · 内存与流量','订单状态 · 事务补偿','集合源码 · JVM · IoC','InnoDB · 事务日志','Redis · RocketMQ · 搜索','服务治理 · Docker · RPC','设计模式 · DDD','分支管理 · 提交身份','敏捷开发 · 团队协作'];
+const symbols = ['Workflow','Coffee','Network','BrainCircuit','Activity','Blocks','Layers','Database','Boxes','Cloud','Shapes','GitBranch','ClipboardList'];
+const descriptions = ['AQS · 锁 · 线程池 · JUC','虚拟线程 · 结构化并发','一致性协议 · 事件回放','RAG · Agent · 模型评测','慢 SQL · 内存与流量','订单状态 · 事务补偿','集合源码 · JVM · IoC','InnoDB · 事务日志','Redis · RocketMQ · 搜索','服务治理 · Docker · RPC','设计模式 · DDD','分支管理 · 提交身份','敏捷开发 · 团队协作'];
 
 function svg([tag, attrs, children]) {
   return '<'+tag+' '+Object.entries(attrs).map(([k,v])=>k+'="'+escape(String(v))+'"').join(' ')+'>'+

@@ -6,6 +6,8 @@
 
 | 问题 | 阅读路线 |
 | --- | --- |
+| 为什么唤醒后还要排队？ | [并发专题](docs/java/concurrent/juc/map.md) → [AQS](docs/java/concurrent/juc/aqs.md) → [条件队列](docs/java/concurrent/juc/condition.md) |
+| 队列有任务却没吞吐？ | [线程池](docs/java/concurrent/juc/pool.md) → [线程饥饿](docs/java/concurrent/juc/starve.md) → [异步编排](docs/java/concurrent/juc/future.md) |
 | 为什么内部调用没开启事务？ | [Bean 生命周期](docs/java/spring/basics/spring-base-one.md) → [事务代理实验](docs/java/spring/interview/spring-interview-one.md) |
 | 同一事务为何先读到 2 再读到 1？ | [双会话实验](docs/database/MySQL/MySQL-base-one.md) → [提交与恢复](docs/database/MySQL/MySQL-log-one.md) |
 | Redis 多写一个字节会怎样？ | [编码转换](docs/midware/cache/redis/redis-base.md) → [版本回填](docs/midware/cache/redis/redis-qa.md) |
@@ -28,6 +30,25 @@
 ## 专题目录
 
 早期笔记保留原有版本背景。Netflix 组件与部分旧版终端输出供历史项目参考。新增 JVM 实验以 HotSpot 21 为基准。
+
+### Java 并发编程
+
+- [Java 并发编程：从共享状态到任务调度](docs/java/concurrent/juc/map.md)
+- [volatile 与 happens-before：发布配置为什么有效？](docs/java/concurrent/juc/jmm.md)
+- [CAS、ABA 与 LongAdder：库存和计数器为何要分开？](docs/java/concurrent/juc/cas.md)
+- [synchronized：从字节码到 HotSpot 监视器](docs/java/concurrent/juc/monitor.md)
+- [LockSupport：先唤醒再阻塞会丢信号吗？](docs/java/concurrent/juc/park.md)
+- [AQS 源码：排队、唤醒、取消与共享传播](docs/java/concurrent/juc/aqs.md)
+- [ReentrantLock 与 Condition：公平、重入和两条队列](docs/java/concurrent/juc/condition.md)
+- [读写锁与 StampedLock：升级、降级和乐观读回退](docs/java/concurrent/juc/rw.md)
+- [锁竞争排查：构造死锁、采集证据与中断恢复](docs/java/concurrent/juc/deadlock.md)
+- [CountDownLatch、Semaphore、CyclicBarrier 与 Phaser](docs/java/concurrent/juc/sync.md)
+- [阻塞队列：环形数组、双锁链表与零容量交接](docs/java/concurrent/juc/queues.md)
+- [ThreadPoolExecutor：从 execute 到拒绝与关闭](docs/java/concurrent/juc/pool.md)
+- [CompletableFuture：完成栈、异常传播与超时副作用](docs/java/concurrent/juc/future.md)
+- [ForkJoinPool：双端队列、工作窃取与任务粒度](docs/java/concurrent/juc/fork.md)
+- [ScheduledThreadPoolExecutor：周期漂移、异常与取消](docs/java/concurrent/juc/timer.md)
+- [实战：池里有任务，为什么所有线程都在等？](docs/java/concurrent/juc/starve.md)
 
 ### 现代 Java
 
