@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 475" role="img">
+<title>Java 并发编程  ·  组件与实现依赖</title><defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#506887"/></marker></defs>
+<rect width="720" height="475" rx="18" fill="#f8faff"/>
+<g text-anchor="middle" font-family="system-ui, sans-serif">
+<text x="360" y="38" font-size="21" fill="#152b4f" font-weight="650">Java 并发编程  ·  组件与实现依赖</text>
+<rect x="23.0" y="68.0" width="204" height="68" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="125" y="97" font-size="18" fill="#2556cf" font-weight="650">ReentrantLock</text>
+<text x="125" y="121" font-size="15" fill="#294260" font-weight="500">独占与条件等待</text>
+<polyline points="125,136 125,165 360,165 360,195" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<rect x="258.0" y="68.0" width="204" height="68" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="360" y="97" font-size="18" fill="#08796f" font-weight="650">Semaphore</text>
+<text x="360" y="121" font-size="15" fill="#294260" font-weight="500">许可共享</text>
+<polyline points="360,136 360,165 360,165 360,195" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<rect x="493.0" y="68.0" width="204" height="68" rx="10" fill="#f1edff" stroke="#6443bb" stroke-opacity=".36"/>
+<text x="595" y="97" font-size="18" fill="#6443bb" font-weight="650">CountDownLatch</text>
+<text x="595" y="121" font-size="15" fill="#294260" font-weight="500">一次性开关</text>
+<polyline points="595,136 595,165 360,165 360,195" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<rect x="107.0" y="196.0" width="506" height="68" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="360" y="225" font-size="18" fill="#2556cf" font-weight="650">AbstractQueuedSynchronizer</text>
+<text x="360" y="249" font-size="15" fill="#294260" font-weight="500">获取与释放协议 · 同步队列 · 取消处理</text>
+<polyline points="270,264 270,292 181,292 181,317" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<polyline points="450,264 450,292 539,292 539,317" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<rect x="31.0" y="318.0" width="300" height="68" rx="10" fill="#f1edff" stroke="#6443bb" stroke-opacity=".36"/>
+<text x="181" y="347" font-size="18" fill="#6443bb" font-weight="650">volatile 与 CAS</text>
+<text x="181" y="371" font-size="15" fill="#294260" font-weight="500">发布状态、原子竞争</text>
+<rect x="389.0" y="318.0" width="300" height="68" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="539" y="347" font-size="18" fill="#08796f" font-weight="650">LockSupport</text>
+<text x="539" y="371" font-size="15" fill="#294260" font-weight="500">park / unpark</text>
+<text x="360" y="435" font-size="17" fill="#294260" font-weight="500">同步器定义 state 的业务含义，AQS 负责协调获取失败的线程。</text>
+</g></svg>

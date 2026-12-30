@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 358" role="img">
+<title>锁顺序冲突  ·  两个持有者互相等待</title><defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#506887"/></marker></defs>
+<rect width="720" height="358" rx="18" fill="#f8faff"/>
+<g text-anchor="middle" font-family="system-ui, sans-serif">
+<text x="360" y="38" font-size="21" fill="#152b4f" font-weight="650">锁顺序冲突  ·  两个持有者互相等待</text>
+<rect x="49.0" y="75.0" width="216" height="68" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="157" y="104" font-size="18" fill="#2556cf" font-weight="650">线程 A → B</text>
+<text x="157" y="128" font-size="15" fill="#294260" font-weight="500">已获得账户 A 的锁</text>
+<rect x="455.0" y="75.0" width="216" height="68" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="563" y="104" font-size="18" fill="#08796f" font-weight="650">线程 B → A</text>
+<text x="563" y="128" font-size="15" fill="#294260" font-weight="500">已获得账户 B 的锁</text>
+<rect x="49.0" y="224.0" width="216" height="68" rx="10" fill="#f1edff" stroke="#6443bb" stroke-opacity=".36"/>
+<text x="157" y="253" font-size="18" fill="#6443bb" font-weight="650">锁 A</text>
+<text x="157" y="277" font-size="15" fill="#294260" font-weight="500">归左侧线程持有</text>
+<rect x="455.0" y="224.0" width="216" height="68" rx="10" fill="#f1edff" stroke="#6443bb" stroke-opacity=".36"/>
+<text x="563" y="253" font-size="18" fill="#6443bb" font-weight="650">锁 B</text>
+<text x="563" y="277" font-size="15" fill="#294260" font-weight="500">归右侧线程持有</text>
+<polyline points="157,224 157,144" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<polyline points="563,224 563,144" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<polyline points="236,143 491,224" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="6" marker-end="url(#tip)"/>
+<polyline points="484,143 229,224" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="6" marker-end="url(#tip)"/>
+<text x="360" y="329" font-size="16" fill="#294260" font-weight="500">实线表示持有关系，虚线表示等待关系。沿箭头可回到原点。</text>
+</g></svg>
