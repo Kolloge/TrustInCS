@@ -41,6 +41,9 @@ jobs:
           java -Xmx32m -cp "$RUNNER_TEMP" Heap 8
           python3 labs/replay.py
           python3 labs/evaluate.py
+      - name: Verify Java concurrency experiments
+        timeout-minutes: 3
+        run: sh labs/juc/run.sh
       - run: npm ci --ignore-scripts
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
