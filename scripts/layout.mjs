@@ -4,8 +4,22 @@ import MarkdownIt from 'markdown-it';
 const icons = createRequire(import.meta.url)('lucide');
 const escape = new MarkdownIt().utils.escapeHtml;
 const repo = 'https://github.com/Kolloge/TrustInCS';
-const symbols = ['Workflow','Coffee','Network','BrainCircuit','Activity','Blocks','Layers','Database','Boxes','Cloud','Shapes','GitBranch','ClipboardList'];
-const descriptions = ['AQS · 锁 · 线程池 · JUC','虚拟线程 · 结构化并发','一致性协议 · 事件回放','RAG · Agent · 模型评测','慢 SQL · 内存与流量','订单状态 · 事务补偿','集合源码 · JVM · IoC','InnoDB · 事务日志','Redis · RocketMQ · 搜索','服务治理 · Docker · RPC','设计模式 · DDD','分支管理 · 提交身份','敏捷开发 · 团队协作'];
+const topics = new Map([
+  ['Spring 源码分析', ['Leaf', 'IoC · AOP · 事务 · MVC · Boot']],
+  ['Java 并发编程', ['Workflow', 'AQS · 锁 · 线程池 · JUC']],
+  ['现代 Java', ['Coffee', '虚拟线程 · 结构化并发']],
+  ['分布式系统', ['Network', '一致性协议 · 事件回放']],
+  ['AI 工程', ['BrainCircuit', 'RAG · Agent · 模型评测']],
+  ['生产实践', ['Activity', '慢 SQL · 内存与流量']],
+  ['系统设计实战', ['Blocks', '订单状态 · 事务补偿']],
+  ['Java 与 Spring', ['Layers', '集合源码 · JVM · IoC']],
+  ['数据库', ['Database', 'InnoDB · 事务日志']],
+  ['中间件', ['Boxes', 'Redis · RocketMQ · 搜索']],
+  ['微服务与容器', ['Cloud', '服务治理 · Docker · RPC']],
+  ['设计模式与领域建模', ['Shapes', '设计模式 · DDD']],
+  ['Git', ['GitBranch', '分支管理 · 提交身份']],
+  ['项目管理', ['ClipboardList', '敏捷开发 · 团队协作']],
+]);
 
 function svg([tag, attrs, children]) {
   return '<'+tag+' '+Object.entries(attrs).map(([k,v])=>k+'="'+escape(String(v))+'"').join(' ')+'>'+
@@ -22,11 +36,12 @@ export function layout({pages, prefix, file, group, title, html, toc, minutes, r
   const nav = groups.map((name,i) => {
     const items = docs.filter(p => p.group === name);
     const links = items.map(p => `<a href="${url(p)}" ${file===p.file?'aria-current="page"':''}>${escape(p.title)}</a>`).join('');
-    return {name,items,links,logo:icon(symbols[i] || 'Book'),color:i%6};
+    const [symbol, description] = topics.get(name) ?? ['Book', ''];
+    return {name,items,links,logo:icon(symbol),description,color:i%6};
   });
   const sidebar = nav.map(({name,links,logo})=>`<details ${group===name?'open':''}><summary>${logo}${name}${icon('ChevronRight')}</summary>${links}</details>`).join('');
-  const cards = nav.map(({name,items,logo,color},i)=>`<a class="card c${color}" href="${url(items[0])}">
-    <span class="tile">${logo}</span><small>${items.length} 篇</small><strong>${name}</strong><span>${descriptions[i] || ''}</span></a>`).join('');
+  const cards = nav.map(({name,items,logo,color,description})=>`<a class="card c${color}" href="${url(items[0])}">
+    <span class="tile">${logo}</span><small>${items.length} 篇</small><strong>${name}</strong><span>${description}</span></a>`).join('');
   const paths = routes.map(([question,...steps],i)=>`<div class="path"><b>0${i+1}</b><div><strong>${escape(question)}</strong><div>${steps.map(([label,href])=>`<a href="${href.endsWith('.md')?href.replace(/\.md$/,'.html'):repo+'/blob/main/'+href}">${label}</a>`).join(icon('ArrowRight'))}</div></div></div>`).join('');
   const landing = `<div class="hero"><div><div class="eyebrow">TRUST IN COMPUTER SCIENCE</div>
     <h1>后端技术知识库</h1><p>从 Java 源码到分布式系统，用实验验证工程判断。</p>

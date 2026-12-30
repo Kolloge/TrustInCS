@@ -6,6 +6,10 @@
 
 | 问题 | 阅读路线 |
 | --- | --- |
+| Bean 为什么出现循环依赖？ | [Spring 源码专题](docs/java/spring/source/map.md) → [三级缓存](docs/java/spring/source/cycle.md) → [提前代理](docs/java/spring/source/early.md) |
+| 为什么 catch 之后仍然回滚？ | [传播实验](docs/java/spring/source/propagation.md) → [回滚规则](docs/java/spring/source/rollback.md) → [下单实战](docs/java/spring/source/order-flow.md) |
+| 控制器没执行，请求怎么就失败了？ | [MVC 分派](docs/java/spring/source/dispatch.md) → [请求绑定](docs/java/spring/source/binding.md) → [异常解析](docs/java/spring/source/exception.md) |
+| 为什么没有创建默认 Bean？ | [Boot 启动](docs/java/spring/source/launch.md) → [自动配置发现](docs/java/spring/source/imports.md) → [条件报告](docs/java/spring/source/conditions.md) |
 | 为什么唤醒后还要排队？ | [并发专题](docs/java/concurrent/juc/map.md) → [AQS](docs/java/concurrent/juc/aqs.md) → [条件队列](docs/java/concurrent/juc/condition.md) |
 | 队列有任务却没吞吐？ | [线程池](docs/java/concurrent/juc/pool.md) → [线程饥饿](docs/java/concurrent/juc/starve.md) → [异步编排](docs/java/concurrent/juc/future.md) |
 | 为什么内部调用没开启事务？ | [Bean 生命周期](docs/java/spring/basics/spring-base-one.md) → [事务代理实验](docs/java/spring/interview/spring-interview-one.md) |
@@ -30,6 +34,30 @@
 ## 专题目录
 
 早期笔记保留原有版本背景。Netflix 组件与部分旧版终端输出供历史项目参考。新增 JVM 实验以 HotSpot 21 为基准。
+
+### Spring 源码分析
+
+- [Spring 源码分析：从容器启动到订单提交](docs/java/spring/source/map.md)
+- [IoC 启动：refresh 何时把定义变成单例？](docs/java/spring/source/refresh.md)
+- [配置类增强：两个 @Bean 方法为何返回不同对象？](docs/java/spring/source/config.md)
+- [依赖注入：从 DependencyDescriptor 到候选消歧](docs/java/spring/source/inject.md)
+- [FactoryBean：一个名字怎样指向工厂和产品？](docs/java/spring/source/factory.md)
+- [Bean 生命周期：从构造、注入到销毁回调](docs/java/spring/source/lifecycle.md)
+- [三级缓存与循环依赖：沿 A → B → A 推演对象状态](docs/java/spring/source/cycle.md)
+- [提前代理：如何保证注入对象和最终 Bean 是同一引用？](docs/java/spring/source/early.md)
+- [AOP 代理选择：JDK、CGLIB、final 与自调用](docs/java/spring/source/proxy.md)
+- [Advisor 与拦截器链：proceed 如何控制调用和异常？](docs/java/spring/source/chain.md)
+- [事务调用链：代理如何把 JDBC 连接绑定到当前线程？](docs/java/spring/source/transaction.md)
+- [七种事务传播：物理事务、挂起、保存点与最终行集](docs/java/spring/source/propagation.md)
+- [事务失效排查：从代理边界到异常规则](docs/java/spring/source/rollback.md)
+- [DispatcherServlet：映射、适配与拦截器逆序回调](docs/java/spring/source/dispatch.md)
+- [MVC 参数解析与响应协商：400、405、406、415 从哪来？](docs/java/spring/source/binding.md)
+- [异常解析链：为什么参数错误被错误地返回成 422？](docs/java/spring/source/exception.md)
+- [异步 MVC：Callable 返回之后的第二次分派](docs/java/spring/source/async.md)
+- [SpringApplication.run：命令行配置、Runner 与就绪事件](docs/java/spring/source/launch.md)
+- [Boot 自动配置：从 imports 文件追到 BeanDefinition](docs/java/spring/source/imports.md)
+- [条件装配与属性绑定：退让、缺类和启动失败](docs/java/spring/source/conditions.md)
+- [贯通实战：从 POST /buy 到回滚后的订单表](docs/java/spring/source/order-flow.md)
 
 ### Java 并发编程
 
