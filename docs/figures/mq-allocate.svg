@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" role="img">
+<title>RocketMQ 平均分配  ·  8 个队列从 3 人扩到 4 人</title><defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#506887"/></marker></defs>
+<rect width="720" height="350" rx="18" fill="#f8faff"/>
+<g text-anchor="middle" font-family="system-ui, sans-serif">
+<text x="360" y="38" font-size="21" fill="#152b4f" font-weight="650">RocketMQ 平均分配  ·  8 个队列从 3 人扩到 4 人</text>
+<text x="130" y="95" font-size="17" fill="#294260" font-weight="500">Q0</text>
+<rect x="98.0" y="120.0" width="64" height="44" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="130" y="148" font-size="18" fill="#2556cf" font-weight="650">c0</text>
+<rect x="98.0" y="228.0" width="64" height="44" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="130" y="256" font-size="18" fill="#2556cf" font-weight="650">c0</text>
+<text x="205" y="95" font-size="17" fill="#294260" font-weight="500">Q1</text>
+<rect x="173.0" y="120.0" width="64" height="44" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="205" y="148" font-size="18" fill="#2556cf" font-weight="650">c0</text>
+<rect x="173.0" y="228.0" width="64" height="44" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="205" y="256" font-size="18" fill="#2556cf" font-weight="650">c0</text>
+<text x="280" y="95" font-size="17" fill="#294260" font-weight="500">Q2</text>
+<rect x="248.0" y="120.0" width="64" height="44" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="280" y="148" font-size="18" fill="#2556cf" font-weight="650">c0</text>
+<rect x="248.0" y="228.0" width="64" height="44" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="280" y="256" font-size="18" fill="#08796f" font-weight="650">c1</text>
+<polyline points="280,164 280,227" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="355" y="95" font-size="17" fill="#294260" font-weight="500">Q3</text>
+<rect x="323.0" y="120.0" width="64" height="44" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="355" y="148" font-size="18" fill="#08796f" font-weight="650">c1</text>
+<rect x="323.0" y="228.0" width="64" height="44" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="355" y="256" font-size="18" fill="#08796f" font-weight="650">c1</text>
+<text x="430" y="95" font-size="17" fill="#294260" font-weight="500">Q4</text>
+<rect x="398.0" y="120.0" width="64" height="44" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="430" y="148" font-size="18" fill="#08796f" font-weight="650">c1</text>
+<rect x="398.0" y="228.0" width="64" height="44" rx="10" fill="#fff2e4" stroke="#b64e15" stroke-opacity=".36"/>
+<text x="430" y="256" font-size="18" fill="#b64e15" font-weight="650">c2</text>
+<polyline points="430,164 430,227" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="505" y="95" font-size="17" fill="#294260" font-weight="500">Q5</text>
+<rect x="473.0" y="120.0" width="64" height="44" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="505" y="148" font-size="18" fill="#08796f" font-weight="650">c1</text>
+<rect x="473.0" y="228.0" width="64" height="44" rx="10" fill="#fff2e4" stroke="#b64e15" stroke-opacity=".36"/>
+<text x="505" y="256" font-size="18" fill="#b64e15" font-weight="650">c2</text>
+<polyline points="505,164 505,227" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="580" y="95" font-size="17" fill="#294260" font-weight="500">Q6</text>
+<rect x="548.0" y="120.0" width="64" height="44" rx="10" fill="#fff2e4" stroke="#b64e15" stroke-opacity=".36"/>
+<text x="580" y="148" font-size="18" fill="#b64e15" font-weight="650">c2</text>
+<rect x="548.0" y="228.0" width="64" height="44" rx="10" fill="#f1edff" stroke="#6443bb" stroke-opacity=".36"/>
+<text x="580" y="256" font-size="18" fill="#6443bb" font-weight="650">c3</text>
+<polyline points="580,164 580,227" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="655" y="95" font-size="17" fill="#294260" font-weight="500">Q7</text>
+<rect x="623.0" y="120.0" width="64" height="44" rx="10" fill="#fff2e4" stroke="#b64e15" stroke-opacity=".36"/>
+<text x="655" y="148" font-size="18" fill="#b64e15" font-weight="650">c2</text>
+<rect x="623.0" y="228.0" width="64" height="44" rx="10" fill="#f1edff" stroke="#6443bb" stroke-opacity=".36"/>
+<text x="655" y="256" font-size="18" fill="#6443bb" font-weight="650">c3</text>
+<polyline points="655,164 655,227" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="49" y="147" font-size="17" fill="#294260" font-weight="500">扩容前</text>
+<text x="49" y="255" font-size="17" fill="#294260" font-weight="500">扩容后</text>
+<text x="360" y="316" font-size="16" fill="#294260" font-weight="500">箭头标出 5 个改变归属的队列。未改变归属的队列仍需核对进度。</text>
+</g></svg>

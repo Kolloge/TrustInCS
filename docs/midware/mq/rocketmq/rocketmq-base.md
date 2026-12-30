@@ -1,5 +1,29 @@
 # RocketMQ基础
 
+## 从消息体到逻辑位点，消费者究竟读的是什么？
+
+![从消息体到逻辑位点，消费者究竟读的是什么？](../../../figures/mq-store.svg)
+
+以 RocketMQ 4.9.8 传统 Broker 存储为例。图中的分发路径描述消息如何变得可按队列检索，生产者收到响应的时刻还取决于刷盘和复制策略。不能把发送成功理解为消费端已处理。
+
+### 顺着三个类跟踪一条消息
+
+1. [CommitLog](https://github.com/apache/rocketmq/blob/rocketmq-all-4.9.8/store/src/main/java/org/apache/rocketmq/store/CommitLog.java) 的 asyncPutMessage 负责消息追加路径。记录物理起点和总字节数。不同 Topic 的消息可以交错存储。
+2. 在 [DefaultMessageStore](https://github.com/apache/rocketmq/blob/rocketmq-all-4.9.8/store/src/main/java/org/apache/rocketmq/store/DefaultMessageStore.java) 中找 ReputMessageService 和 doDispatch。分发进度落后时，物理记录已存在，队列检索仍可能滞后。
+3. [ConsumeQueue](https://github.com/apache/rocketmq/blob/rocketmq-all-4.9.8/store/src/main/java/org/apache/rocketmq/store/ConsumeQueue.java) 的普通索引单元含 8 字节物理偏移、4 字节消息大小、8 字节 tagsCode。逻辑序号 18 对应索引字节位置 360，映射到具体文件时还需处理分段。360 不是消息体在 CommitLog 中的地址。
+
+### 为什么增加消费者不一定提升吞吐？
+
+索引是按 Topic 和队列组织的。用实验中的两个队列、三个客户端观察最后一个客户端拿到空列表。若热点集中在单个顺序队列，增加无队列可接管的实例不会把该队列拆分。先按队列查看最老消息年龄和消费速率，再判断是否需要改变分片。
+
+在仓库根目录运行 [实验源码](../../../../labs/framework/run.sh)。环境依赖见 [实验指南](../../../../labs/README.md)。
+
+```sh
+sh labs/framework/run.sh
+```
+
+继续阅读 [RocketMQ最佳实践](rocketmq-practice.md)。
+
 ## 先区分客户端模型
 
 下文包含传统 Remoting 客户端、NameServer 和主从部署的历史说明。阅读 5.x 系统时先确认客户端协议、是否经过 Proxy、消费组类型和队列分配方式。用同一业务事件向两个不同订阅组投递，分别记录收到的事件号。组内分摊与跨组独立消费是两个问题。
@@ -144,8 +168,8 @@ RocketMQ会为每个消费组都设置一个Topic名称为“%RETRY%+consumerGro
 
 生产者在发送消息时，同步消息失败会重投，异步消息有重试，oneway没有任何保证。消息重投保证消息尽可能发送成功、不丢失，但可能会造成消息重复，消息重复在RocketMQ中是无法避免的问题。消息重复在一般情况下不会发生，当出现消息量大、网络抖动，消息重复就会是大概率事件。另外，生产者主动重发、consumer负载变化也会导致重复消息。如下方法可以设置消息重试策略：
 
-- retryTimesWhenSendFailed:同步发送失败重投次数，默认为2，因此生产者会最多尝试发送retryTimesWhenSendFailed + 1次。不会选择上次失败的broker，尝试向其他broker发送，最大程度保证消息不丢。超过重投次数，抛出异常，由客户端保证消息不丢。当出现RemotingException、MQClientException和部分MQBrokerException时会重投。
-- retryTimesWhenSendAsyncFailed:异步发送失败重试次数，异步重试不会选择其他broker，仅在同一个broker上做重试，不保证消息不丢。
+- retryTimesWhenSendFailed 控制同步发送的额外尝试上限。实际次数还受剩余时间、异常类型和可用路由限制。换 Broker 不保证一定成功。
+- retryTimesWhenSendAsyncFailed 控制异步失败后的重试上限。结合客户端版本、路由和回调路径检查每次实际选择的 Broker。
 - retryAnotherBrokerWhenNotStoreOK:消息刷盘（主或备）超时或slave不可用（返回状态非SEND_OK），是否尝试发送到其他broker，默认false。十分重要消息可以开启。
 
 ### 流量控制
@@ -205,7 +229,10 @@ RocketMQ架构上主要分为四个部分
 - Producer发送消息，启动时先跟NameServer集群中的其中一台建立长连接，并从NameServer中获取当前发送的Topic存在哪些Broker上，轮询从队列列表中选择一个队列，然后与队列所在的Broker建立长连接从而向Broker发消息。
 - Consumer跟Producer类似，跟其中一台NameServer建立长连接，获取当前订阅Topic存在哪些Broker上，然后直接跟Broker建立连接通道，开始消费消息。
 
-### 架构设计
+### 从路由到存储
+
+NameServer 提供路由元数据，生产者拿到路由后选择队列并向 Broker 发送消息。消费时按逻辑队列进度读取。若能发现 Topic 却无法写入，需要继续检查写权限、目标 Broker 地址和发送状态。
+
 
 ### 消息存储
 

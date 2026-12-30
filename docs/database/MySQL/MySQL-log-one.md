@@ -1,5 +1,26 @@
 # InnoDB redo log 与 binlog
 
+## 一次 COMMIT 穿过了哪些持久化边界？
+
+![一次 COMMIT 穿过了哪些持久化边界？](../../figures/mysql-log.svg)
+
+以下讨论 MySQL 8.4 开启 binlog、单个 InnoDB 本地事务的常见路径。在 [MYSQL_BIN_LOG::ordered_commit](https://github.com/mysql/mysql-server/blob/mysql-8.4.0/sql/binlog.cc) 中跟踪 FLUSH、SYNC、COMMIT 三个组提交阶段。组内可以合并同步操作，不能根据一次磁盘同步就断定只有一个事务提交。图中省略了并发队列和错误分支。
+
+### 两个故障点为何给出不同结论
+
+- prepare 已完成，事务的 binlog 记录没有完整持久化。恢复需要结合持久化的提交证据决定是否回滚准备中的事务。
+- 服务端已经提交，返回包在网络中丢失。客户端看到超时，重连后可能已能查询到该业务号。此时直接生成新业务号重试会绕过去重。
+
+用 `SELECT @@log_bin, @@sync_binlog, @@innodb_flush_log_at_trx_commit;` 保存环境。分别记录日志是否启用、binlog 同步策略、redo 写入与同步策略。再观察 [支付案例](../../cases/order.md) 中的唯一事件号如何处理未知结果。下面的双连接实验能验证提交可见性，不能等价验证断电恢复。
+
+在仓库根目录运行 [实验源码](../../../labs/mysql_reads.py)。环境依赖见 [实验指南](../../../labs/README.md)。
+
+```sh
+python3 labs/mysql_reads.py
+```
+
+继续阅读 [MySQL 基础](MySQL-base-one.md)。
+
 假设库存从 10 扣到 9，事务已提交，数据页还没写回表空间，数据库此时崩溃。只要对应的重做记录已持久化，InnoDB 就能在恢复时重放必要的页面修改。
 
 | 日志 | 谁维护 | 回答的问题 |

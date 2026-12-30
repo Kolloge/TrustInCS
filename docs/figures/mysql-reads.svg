@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 593" role="img">
+<title>InnoDB  ·  可重复读下的三次读取</title><defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#506887"/></marker></defs>
+<rect width="720" height="593" rx="18" fill="#f8faff"/>
+<g text-anchor="middle" font-family="system-ui, sans-serif">
+<text x="360" y="38" font-size="21" fill="#152b4f" font-weight="650">InnoDB  ·  可重复读下的三次读取</text>
+<rect x="11.0" y="63.0" width="174" height="44" rx="10" fill="#edf3ff" stroke="#2556cf" stroke-opacity=".36"/>
+<text x="98" y="91" font-size="18" fill="#2556cf" font-weight="650">会话 A</text>
+<path d="M98 108v460" stroke="#9bafce" stroke-dasharray="5 5"/>
+<rect x="273.0" y="63.0" width="174" height="44" rx="10" fill="#e2f7f2" stroke="#08796f" stroke-opacity=".36"/>
+<text x="360" y="91" font-size="18" fill="#08796f" font-weight="650">InnoDB</text>
+<path d="M360 108v460" stroke="#9bafce" stroke-dasharray="5 5"/>
+<rect x="535.0" y="63.0" width="174" height="44" rx="10" fill="#fff2e4" stroke="#b64e15" stroke-opacity=".36"/>
+<text x="622" y="91" font-size="18" fill="#b64e15" font-weight="650">会话 B</text>
+<path d="M622 108v460" stroke="#9bafce" stroke-dasharray="5 5"/>
+<polyline points="98,160 360,160" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="229.0" y="150" font-size="16" fill="#294260" font-weight="500">普通读得到 2</text>
+<polyline points="622,224 360,224" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="6" marker-end="url(#tip)"/>
+<text x="491.0" y="214" font-size="16" fill="#294260" font-weight="500">提交新值 1</text>
+<polyline points="98,288 360,288" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="229.0" y="278" font-size="16" fill="#294260" font-weight="500">同一快照仍读到 2</text>
+<polyline points="98,352 360,352" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="229.0" y="342" font-size="16" fill="#294260" font-weight="500">锁定读得到 1</text>
+<polyline points="622,416 360,416" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="6" marker-end="url(#tip)"/>
+<text x="491.0" y="406" font-size="16" fill="#294260" font-weight="500">尝试更新该行</text>
+<rect x="78.0" y="448.0" width="564" height="44" rx="10" fill="#fff2e4" stroke="#b64e15" stroke-opacity=".36"/>
+<text x="360" y="476" font-size="18" fill="#b64e15" font-weight="650">A 未释放行锁，B 等待超时，错误码 1205</text>
+<polyline points="98,544 360,544" fill="none" stroke="#506887" stroke-width="2" stroke-dasharray="0" marker-end="url(#tip)"/>
+<text x="229.0" y="534" font-size="16" fill="#294260" font-weight="500">回滚并释放锁</text>
+</g></svg>

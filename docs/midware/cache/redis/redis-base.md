@@ -1,5 +1,27 @@
 # Redis基础
 
+## 多一个字节，为什么整个 Hash 的编码都变了？
+
+![多一个字节，为什么整个 Hash 的编码都变了？](../../../figures/redis-hash.svg)
+
+在 Redis 7.2.5 默认配置下，实验只使用一个字段 name。依次把值换为 64、65、1 个 ASCII 字节，每次读取 OBJECT ENCODING，预期为 listpack、hashtable、hashtable。最后一步缩短字段，已有字典没有自动退回紧凑表示。
+
+### 沿 HSET 追踪两条转换路径
+
+阅读 [t_hash.c](https://github.com/redis/redis/blob/7.2.5/src/t_hash.c) 的 hsetCommand、hashTypeTryConversion、hashTypeSet。命令在写入前检查参数长度等条件，单个字段名或值过长都可能转换。写入后还会按元素数量判断。两条路径不能用一次长度实验全部证明。
+
+做第二组实验时固定短值，先查看 hash-max-listpack-entries，再从阈值前一项逐个增加字段。把更新同一字段与添加不同字段分开。比较转换前后的 MEMORY USAGE 与单次写入延迟。将 ASCII 换成中文时按 UTF-8 字节数计算，不能直接比较字符个数。
+
+转换已有内容会让触发转换的请求承担额外工作。评估线上长尾时按字段数分桶，并记录客户端序列化后的字节长度。下方历史字典源码用于理解冲突处理，具体布局以对应 Redis 版本为准。
+
+在仓库根目录运行 [实验源码](../../../../labs/redis_fill.py)。环境依赖见 [实验指南](../../../../labs/README.md)。
+
+```sh
+python3 labs/redis_fill.py
+```
+
+继续阅读 [缓存旁路更新为何仍会读到旧值](redis-qa.md)。
+
 ## 用实际编码验证数据结构
 
 在隔离实例中执行 `HSET trust:demo name cup`，再执行 `TYPE trust:demo`、`OBJECT ENCODING trust:demo` 和 `MEMORY USAGE trust:demo`。增加长字段后复测。逻辑类型仍为 hash，内部编码可能变化。Redis 7 小型哈希可采用 listpack，具体阈值由配置决定。旧源码里的结构体布局不能直接用于估算当前实例内存。
@@ -39,18 +61,13 @@ struct __attribute__ ((__packed__)) sdshdr8 {
 - 可以直接获取数据长度而不需要再去遍历字符数组来获取
 - 同时由于redis采用预分配原则，在记录了分配的空间长度的同时进行字符串追加的时候若是判断在申请空间范围内，不需要再申请空间，效率提升。
 
-此外redis对于内存的使用十分极致，仅仅是为了能够灵活的保存不同大小的字符串，避免统一规格导致小字符串结构体元数据占用多一丁点的内存，SDS就设计有四大类型（排除不适用的sdshdr5）：
+[Redis 7.2 的 sds.h](https://github.com/redis/redis/blob/7.2.5/src/sds.h) 定义了不同宽度的头部。sdshdr5 将长度放在 flags 的高位；sdshdr8 的 len 是无符号 8 位整数，可表示 0 到 255。sdshdr16、32、64 同理，其整数上限分别为 2 的相应位数次方减一。字段能表示的范围不等于服务器允许的最大命令或值大小。
 
-- sdshdr8
-  - 其len和alloc元数据的数据类型使用uint8_t，能表示不超过2的8次方也就是256，因此在此类型下字符串最大长度不超过256字节。
-- sdshdr16
-  - 其len和alloc元数据的数据类型使用uint16_t，能表示不超过2的16次方。
-- sdshdr32
-  - 其len和alloc元数据的数据类型使用uint32_t，能表示不超过2的32次方。
-- sdshdr64
-  - 其len和alloc元数据的数据类型使用uint64_t，能表示不超过2的64次方。
+### 一次追加如何改变底层地址？
 
-更为极致的内存空间优化redis甚至在编译sdshdr8结构时使用 ”__ attribute__ ((__ packed__))“，不进行内存对齐，也就是哪怕这个变量不足8字节，在内存对齐情况下也会给你分配8字节内存。而reids则采用紧凑型方式分配，结构体多大就分配多大内存。
+顺着 [sds.c](https://github.com/redis/redis/blob/7.2.5/src/sds.c) 中的 sdscatlen 与 _sdsMakeRoomFor 跟踪。剩余空间充足时可以直接追加；不足时要重新分配。如果头部宽度变化，可能需要迁移已有内容。调用者必须接住返回的新指针。buf 仍保留尾部零字节以方便部分 C API 使用，长度由元数据决定，所以内部的零字节不会让 SDS 自身截断。
+
+packed 布局可以减少结构体内字段填充，分配器仍可能按大小类别向上取整。比较 MEMORY USAGE 时还包含键、对象等开销，不能把结果简单减去内容长度就认作 SDS 头大小。
 
 ### Redis Hash相关
 
@@ -60,7 +77,7 @@ Hash表也是常用的数据结构之一，O(1)复杂度的快速查找，和Jav
 
 Redis 中和 Hash 表实现相关的文件主要是 dict.h 和 dict.c。dict.h 文件定义了Hash表的结构、哈希项，以及Hash表的各种操作函数，而dict.c文件包含了Hash表各种操作的具体实现代码。
 
-Hash 表被定义为一个二维数组（dictEntry **table），这个数组的每个元素是一个指向哈希项（dictEntry）的指针。
+下方保留旧版 dictht 布局用于理解链式冲突。dictEntry **table 指向桶指针数组，每个桶再指向链表。Redis 7.2 的 [dict.h](https://github.com/redis/redis/blob/7.2.5/src/dict.h) 在 dict 内直接维护 ht_table、ht_used 和 ht_size_exp 等信息。
 
 ```text
 typedef struct dictht {
