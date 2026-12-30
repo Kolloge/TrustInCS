@@ -41,6 +41,9 @@ jobs:
           java -Xmx32m -cp "$RUNNER_TEMP" Heap 8
           python3 labs/replay.py
           python3 labs/evaluate.py
+      - name: Verify HotSpot 21 experiments
+        timeout-minutes: 3
+        run: sh labs/jvm/run.sh
       - name: Verify Java concurrency experiments
         timeout-minutes: 3
         run: sh labs/juc/run.sh
