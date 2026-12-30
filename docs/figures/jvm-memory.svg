@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 384" width="840" height="384">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3976af"/></marker></defs>
+<rect width="840" height="384" fill="#f3f7fc"/><g font-family="system-ui,sans-serif" text-anchor="middle">
+<text x="420" y="36" fill="#316991" font-size="17" font-weight="600">HOTSPOT  21     /     02     ·     架构图     /     MEMORY</text>
+<rect x="30" y="76" width="232" height="58" rx="11" fill="#154875"/>
+<text x="146" y="112" fill="white" font-size="20" font-weight="600">进程地址空间</text>
+<text x="146" y="164" fill="#355875" font-size="18" font-weight="600">保留与提交</text>
+<rect x="304" y="76" width="232" height="58" rx="11" fill="#154875"/>
+<text x="420" y="112" fill="white" font-size="20" font-weight="600">Java Heap</text>
+<text x="420" y="164" fill="#355875" font-size="18" font-weight="600">对象与数组</text>
+<rect x="578" y="76" width="232" height="58" rx="11" fill="#154875"/>
+<text x="694" y="112" fill="white" font-size="20" font-weight="600">类元数据</text>
+<text x="694" y="164" fill="#355875" font-size="18" font-weight="600">加载器生命周期</text>
+<rect x="30" y="230" width="232" height="58" rx="11" fill="#087169"/>
+<text x="146" y="266" fill="white" font-size="20" font-weight="600">线程栈</text>
+<text x="146" y="318" fill="#355875" font-size="18" font-weight="600">按线程计量</text>
+<rect x="304" y="230" width="232" height="58" rx="11" fill="#087169"/>
+<text x="420" y="266" fill="white" font-size="20" font-weight="600">Code Cache</text>
+<text x="420" y="318" fill="#355875" font-size="18" font-weight="600">已编译方法</text>
+<rect x="578" y="230" width="232" height="58" rx="11" fill="#087169"/>
+<text x="694" y="266" fill="white" font-size="20" font-weight="600">本地缓冲区</text>
+<text x="694" y="318" fill="#355875" font-size="18" font-weight="600">direct 容量</text>
+<text x="420" y="359" fill="#153557" font-size="17" font-weight="600">按子系统拆分进程占用</text></g></svg>

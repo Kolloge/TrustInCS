@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 384" width="840" height="384">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3976af"/></marker></defs>
+<rect width="840" height="384" fill="#f3f7fc"/><g font-family="system-ui,sans-serif" text-anchor="middle">
+<text x="420" y="36" fill="#316991" font-size="17" font-weight="600">HOTSPOT  21     /     15     ·     架构图     /     ESCAPE</text>
+<rect x="30" y="76" width="232" height="58" rx="11" fill="#154875"/>
+<text x="146" y="112" fill="white" font-size="20" font-weight="600">Allocate 节点</text>
+<text x="146" y="164" fill="#355875" font-size="18" font-weight="600">对象身份</text>
+<rect x="304" y="76" width="232" height="58" rx="11" fill="#154875"/>
+<text x="420" y="112" fill="white" font-size="20" font-weight="600">局部引用</text>
+<text x="420" y="164" fill="#355875" font-size="18" font-weight="600">传播别名</text>
+<rect x="578" y="76" width="232" height="58" rx="11" fill="#154875"/>
+<text x="694" y="112" fill="white" font-size="20" font-weight="600">字段与对象边</text>
+<text x="694" y="164" fill="#355875" font-size="18" font-weight="600">连接图</text>
+<rect x="30" y="230" width="232" height="58" rx="11" fill="#087169"/>
+<text x="146" y="266" fill="white" font-size="20" font-weight="600">逃逸状态</text>
+<text x="146" y="318" fill="#355875" font-size="18" font-weight="600">是否全局可见</text>
+<rect x="304" y="230" width="232" height="58" rx="11" fill="#087169"/>
+<text x="420" y="266" fill="white" font-size="20" font-weight="600">标量替换候选</text>
+<text x="420" y="318" fill="#355875" font-size="18" font-weight="600">检查可替换性</text>
+<rect x="578" y="230" width="232" height="58" rx="11" fill="#087169"/>
+<text x="694" y="266" fill="white" font-size="20" font-weight="600">反优化恢复信息</text>
+<text x="694" y="318" fill="#355875" font-size="18" font-weight="600">按需重新物化</text>
+<text x="420" y="359" fill="#153557" font-size="17" font-weight="600">上层描述连接图，下层判断优化条件</text><path d="M263 105h39" stroke-width="3" stroke="#3976af" marker-end="url(#a)"/><path d="M263 259h39" stroke-width="3" stroke="#3976af" marker-end="url(#a)"/><path d="M537 105h39" stroke-width="3" stroke="#3976af" marker-end="url(#a)"/><path d="M537 259h39" stroke-width="3" stroke="#3976af" marker-end="url(#a)"/></g></svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 384" width="840" height="384">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3976af"/></marker></defs>
+<rect width="840" height="384" fill="#f3f7fc"/><g font-family="system-ui,sans-serif" text-anchor="middle">
+<text x="420" y="36" fill="#316991" font-size="17" font-weight="600">HOTSPOT  21     /     05     ·     时序图     /     INIT</text>
+<rect x="26" y="60" width="232" height="58" rx="11" fill="#164777"/>
+<text x="142" y="96" fill="white" font-size="20" font-weight="600">线程 A</text>
+<path d="M142 119V364" stroke="#84a6c7" stroke-dasharray="6 6" stroke-width="2"/>
+<rect x="304" y="60" width="232" height="58" rx="11" fill="#164777"/>
+<text x="420" y="96" fill="white" font-size="20" font-weight="600">初始化锁</text>
+<path d="M420 119V364" stroke="#84a6c7" stroke-dasharray="6 6" stroke-width="2"/>
+<rect x="582" y="60" width="232" height="58" rx="11" fill="#164777"/>
+<text x="698" y="96" fill="white" font-size="20" font-weight="600">线程 B</text>
+<path d="M698 119V364" stroke="#84a6c7" stroke-dasharray="6 6" stroke-width="2"/>
+<path d="M142 180 L420 180" stroke-width="3" stroke="#3976af" marker-end="url(#a)"/>
+<text x="281.0" y="168" fill="#153557" font-size="18" font-weight="600">登记初始化线程</text>
+<path d="M698 260 L420 260" stroke-width="3" stroke="#3976af" marker-end="url(#a)"/>
+<text x="559.0" y="248" fill="#153557" font-size="18" font-weight="600">发现已有执行者</text>
+<path d="M142 340 L698 340" stroke-width="3" stroke="#3976af" marker-end="url(#a)"/>
+<text x="420.0" y="328" fill="#153557" font-size="18" font-weight="600">结束后唤醒等待者</text></g></svg>

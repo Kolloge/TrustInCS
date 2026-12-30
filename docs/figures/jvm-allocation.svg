@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 384" width="840" height="384">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3976af"/></marker></defs>
+<rect width="840" height="384" fill="#f3f7fc"/><g font-family="system-ui,sans-serif" text-anchor="middle">
+<text x="420" y="36" fill="#316991" font-size="17" font-weight="600">HOTSPOT  21     /     06     ·     流程图     /     ALLOCATION</text>
+<text x="146" y="76" fill="#326490" font-size="16" font-weight="600">01</text>
+<rect x="30" y="89" width="232" height="58" rx="11" fill="#154875"/>
+<text x="146" y="125" fill="white" font-size="20" font-weight="600">解析并初始化类</text>
+<path d="M262 118 L302 118" stroke-width="3" stroke="#3976af" marker-end="url(#a)"/>
+<text x="420" y="76" fill="#326490" font-size="16" font-weight="600">02</text>
+<rect x="304" y="89" width="232" height="58" rx="11" fill="#154875"/>
+<text x="420" y="125" fill="white" font-size="20" font-weight="600">计算对齐大小</text>
+<path d="M536 118 L576 118" stroke-width="3" stroke="#3976af" marker-end="url(#a)"/>
+<text x="694" y="76" fill="#326490" font-size="16" font-weight="600">03</text>
+<rect x="578" y="89" width="232" height="58" rx="11" fill="#154875"/>
+<text x="694" y="125" fill="white" font-size="20" font-weight="600">尝试推进 top</text>
+<path d="M694 147 L694 242" stroke-width="3" stroke="#3976af" marker-end="url(#a)"/>
+<text x="694" y="232" fill="#326490" font-size="16" font-weight="600">04</text>
+<rect x="578" y="245" width="232" height="58" rx="11" fill="#087169"/>
+<text x="694" y="281" fill="white" font-size="20" font-weight="600">不足时评估余量</text>
+<path d="M578 274 L538 274" stroke-width="3" stroke="#3976af" marker-end="url(#a)"/>
+<text x="420" y="232" fill="#326490" font-size="16" font-weight="600">05</text>
+<rect x="304" y="245" width="232" height="58" rx="11" fill="#087169"/>
+<text x="420" y="281" fill="white" font-size="20" font-weight="600">补充或绕过 TLAB</text>
+<path d="M304 274 L264 274" stroke-width="3" stroke="#3976af" marker-end="url(#a)"/>
+<text x="146" y="232" fill="#326490" font-size="16" font-weight="600">06</text>
+<rect x="30" y="245" width="232" height="58" rx="11" fill="#087169"/>
+<text x="146" y="281" fill="white" font-size="20" font-weight="600">清零并安装对象头</text>
+<text x="420" y="354" fill="#153557" font-size="17" font-weight="600">图示 TLAB 余量不足的分支</text></g></svg>

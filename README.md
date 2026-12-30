@@ -6,6 +6,7 @@
 
 | 问题 | 阅读路线 |
 | --- | --- |
+| 分配量相同，暂停为何变长？ | [HotSpot 源码](docs/java/jvm/source/map.md) → [G1 疏散](docs/java/jvm/source/g1.md) → [JFR 复盘](docs/java/jvm/source/tuning.md) |
 | Bean 为什么出现循环依赖？ | [Spring 源码专题](docs/java/spring/source/map.md) → [三级缓存](docs/java/spring/source/cycle.md) → [提前代理](docs/java/spring/source/early.md) |
 | 为什么 catch 之后仍然回滚？ | [传播实验](docs/java/spring/source/propagation.md) → [回滚规则](docs/java/spring/source/rollback.md) → [下单实战](docs/java/spring/source/order-flow.md) |
 | 控制器没执行，请求怎么就失败了？ | [MVC 分派](docs/java/spring/source/dispatch.md) → [请求绑定](docs/java/spring/source/binding.md) → [异常解析](docs/java/spring/source/exception.md) |
@@ -34,6 +35,31 @@
 ## 专题目录
 
 早期笔记保留原有版本背景。Netflix 组件与部分旧版终端输出供历史项目参考。新增 JVM 实验以 HotSpot 21 为基准。
+
+### JVM 与 HotSpot 源码
+
+- [HotSpot 源码路线：一次分配如何变成暂停](docs/java/jvm/source/map.md)
+- [运行时内存：堆、栈、元空间与 RSS 的四本账](docs/java/jvm/source/memory.md)
+- [Java 内存模型：从 volatile 发布到 C2 内存屏障](docs/java/jvm/source/jmm.md)
+- [类加载：同名字节码为什么无法赋值](docs/java/jvm/source/loader.md)
+- [类初始化：并发等待、递归与失败记忆](docs/java/jvm/source/init.md)
+- [对象创建：从 new 到 TLAB 退役与慢路径](docs/java/jvm/source/allocation.md)
+- [GC Roots：引用链、弱引用与最后一次使用](docs/java/jvm/source/roots.md)
+- [标记、复制与整理：用一张对象图推导回收成本](docs/java/jvm/source/algorithms.md)
+- [G1 疏散：Region、记忆集与跨区引用](docs/java/jvm/source/g1.md)
+- [G1 并发标记：SATB 怎样保护被删除的边](docs/java/jvm/source/mark.md)
+- [G1 调度：IHOP、Mixed 与大对象分配](docs/java/jvm/source/policy.md)
+- [分代 ZGC：染色指针、读屏障与写屏障](docs/java/jvm/source/zgc.md)
+- [ZGC 并发重定位：暂停很短为何仍有分配等待](docs/java/jvm/source/relocate.md)
+- [分层编译：从调用计数到 OSR 和反优化](docs/java/jvm/source/jit.md)
+- [逃逸分析：50 万个 Pair 为什么分配了零字节](docs/java/jvm/source/escape.md)
+- [安全点：把一次停顿拆成到达、操作与退出](docs/java/jvm/source/safepoint.md)
+- [调优实战：固定分配总量，复盘 G1、ZGC 与 JFR](docs/java/jvm/source/tuning.md)
+- [从存活对象看标记、复制与整理](docs/java/jvm/java-jvm-gc-detail.md)
+- [JDK 21 的垃圾收集器怎么选](docs/java/jvm/java-jvm-gc-normal.md)
+- [JVM 问答 · 如何排除错误假设](docs/java/jvm/java-jvm-interview.md)
+- [一次方法调用里的栈、堆与方法区](docs/java/jvm/java-jvm-runtime-area.md)
+- [用 GC 日志验证延迟假设](docs/java/jvm/java-jvm-tuning.md)
 
 ### Spring 源码分析
 
@@ -108,11 +134,6 @@
 
 - [Java 基础知识点](docs/java/basics/java-base-one.md)
 - [ThreadLocal 原理分析](docs/java/concurrent/thread/java-thread-threadlocal.md)
-- [从存活对象看标记、复制与整理](docs/java/jvm/java-jvm-gc-detail.md)
-- [JDK 21 的垃圾收集器怎么选](docs/java/jvm/java-jvm-gc-normal.md)
-- [JVM 问答 · 如何排除错误假设](docs/java/jvm/java-jvm-interview.md)
-- [一次方法调用里的栈、堆与方法区](docs/java/jvm/java-jvm-runtime-area.md)
-- [用 GC 日志验证延迟假设](docs/java/jvm/java-jvm-tuning.md)
 - [Spring 注解相关知识点-PostConstruct分析](docs/java/spring/basics/spring-annotation-postconstruct.md)
 - [Spring 基础知识点](docs/java/spring/basics/spring-base-one.md)
 - [SpringBoot 相关知识点](docs/java/spring/basics/springboot-code-one.md)
