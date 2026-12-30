@@ -84,6 +84,7 @@ jobs:
       - run: pip install -r labs/requirements.txt
       - run: |
           python3 labs/mysql/isolation.py
+          python3 labs/mysql/pagination.py
           python3 labs/mysql_reads.py
           python3 labs/mysql_plan.py
           python3 labs/mysql_deadlock.py

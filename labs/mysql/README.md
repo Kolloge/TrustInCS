@@ -1,6 +1,6 @@
 # MySQL 8.4 实验台
 
-在仓库根目录运行。单实例实验使用 Python 3.12、MySQL 8.4、InnoDB 和已开启的死锁检测。准备一个空的 trust_lab 数据库，实验账号仅授权该库的建表、删表与读写。四个程序各自创建随机表并在 finally 清理。请使用一次性实例。
+在仓库根目录运行。单实例实验使用 Python 3.12、MySQL 8.4、InnoDB 和已开启的死锁检测。准备一个空的 trust_lab 数据库，实验账号仅授权该库的建表、删表与读写。五个程序各自创建随机表并在 finally 清理。请使用一次性实例。
 
 ```bash
 python3 -m pip install -r labs/requirements.txt
@@ -8,6 +8,7 @@ export LAB_MYSQL_USER=lab LAB_MYSQL_PORT=3306
 read -rs -p 'MySQL password ' LAB_MYSQL_PASSWORD
 export LAB_MYSQL_PASSWORD
 python3 labs/mysql/isolation.py
+python3 labs/mysql/pagination.py
 python3 labs/mysql_reads.py
 python3 labs/mysql_deadlock.py
 python3 labs/mysql_plan.py
@@ -17,6 +18,7 @@ unset LAB_MYSQL_PASSWORD
 | 程序 | 可以复核的结果 |
 | --- | --- |
 | isolation.py | RU 读到未提交的 9，RC 和 RR 读到 2。串行化阻止写入。缺失键插入只在 RR 被拦截，保存点恢复到 6 |
+| pagination.py | 同一时间戳下保留 8，新行插入后复合游标不重复 9 |
 | mysql_reads.py | RR 为 2、2、1，RC 为 2、1、1。两次条件扣减影响 1、0 行 |
 | mysql_deadlock.py | 两个反向转账，一个提交，一个 1213，余额排序为 90、110 |
 | mysql_plan.py | 对比两个强制索引的实际计划，核对排序结果。具体耗时随环境变化 |
