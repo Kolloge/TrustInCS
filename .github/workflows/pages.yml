@@ -91,6 +91,9 @@ jobs:
         env:
           LAB_REDIS_PORT: ${{ job.services.redis.ports[6379] }}
       - run: sh labs/framework/run.sh
+      - name: Verify Spring source labs
+        timeout-minutes: 6
+        run: mvn -B -ntp -f labs/spring/pom.xml clean test
   deploy:
     needs: [verify, integrations]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
